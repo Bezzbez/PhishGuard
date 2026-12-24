@@ -54,7 +54,12 @@ test("Back closes the preview, and other filters drop it", async ({ page }) => {
   await page.goto(open.href);
   await place(page, "1 of 2");
   await page.keyboard.press("Escape");
-  if (await panel(page).count()) await panel(page).getByRole("button", { name: "Close the preview" }).click();
+  // Escape may already be closing it, so the button can disappear at any moment.
+  await expect(async () => {
+    const close = panel(page).getByRole("button", { name: "Close the preview" });
+    if (await close.isVisible()) await close.click({ timeout: 1000 });
+    await expect(panel(page)).toHaveCount(0, { timeout: 1000 });
+  }).toPass({ timeout: 20_000 });
   await page.getByRole("button", { name: "Critical" }).click();
   await expect(page).not.toHaveURL(/open=/);
   await expect(page).toHaveURL(new RegExp(`q=${id}`));

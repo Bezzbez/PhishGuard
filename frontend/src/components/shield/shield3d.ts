@@ -12,8 +12,8 @@ import {
   MeshStandardMaterial,
   PerspectiveCamera,
   Scene,
-  WebGLRenderer,
 } from "three";
+import { createRenderer } from "../renderer3d";
 import { type Moving, watchSpeed } from "../motion";
 import { COLORS, FACETS, type Lights, OUTLINE, SIDES } from "./facets";
 
@@ -33,15 +33,7 @@ function geometry(positions: number[]): BufferGeometry {
  * `onReady` follows the first picture, `onSlow` when this computer cannot keep up.
  */
 export function mountShield(host: HTMLElement, lights: Lights, onReady: () => void, onSlow: () => void): Moving {
-  const renderer = new WebGLRenderer({
-    alpha: true,
-    antialias: true,
-    failIfMajorPerformanceCaveat: true,
-    powerPreference: "low-power",
-  });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-  renderer.domElement.className = "absolute inset-0";
-  host.append(renderer.domElement);
+  const renderer = createRenderer(host);
 
   const scene = new Scene();
   const camera = new PerspectiveCamera(28, 1, 0.1, 20);

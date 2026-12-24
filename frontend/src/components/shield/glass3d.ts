@@ -15,8 +15,8 @@ import {
   ShaderMaterial,
   Shape,
   Vector3,
-  WebGLRenderer,
 } from "three";
+import { createRenderer } from "../renderer3d";
 import { type Moving, watchSpeed } from "../motion";
 import { CURVES, RINGS, SPOKES, START } from "./glass";
 
@@ -87,15 +87,7 @@ function outline(size: number): Shape {
  * Throws when the browser has no usable WebGL.
  */
 export function mountGlass(host: HTMLElement, onReady: () => void, onSlow: () => void): Moving {
-  const renderer = new WebGLRenderer({
-    alpha: true,
-    antialias: true,
-    failIfMajorPerformanceCaveat: true,
-    powerPreference: "low-power",
-  });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-  renderer.domElement.className = "absolute inset-0";
-  host.append(renderer.domElement);
+  const renderer = createRenderer(host);
 
   const scene = new Scene();
   const camera = new PerspectiveCamera(28, 1, 0.1, 40);
