@@ -1,0 +1,155 @@
+# PhishGuard for a team, over HTTPS. See docs/INSTALLATION.md.
+#   docker compose -f compose.production.yaml up -d --build --wait
+name: phishguard-production
+
+x-hardened: &hardened
+  read_only: true
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  restart: unless-stopped
+  logging:
+    options: { max-size: 10m, max-file: "5" }
+
+x-app: &app
+  <<: *hardened
+  image: phishguard-app
+  build: { context: ., target: app }
+  tmpfs: ["/tmp:size=64m,mode=1777"]
+
+x-settings: &settings
+  PHISHGUARD_ENVIRONMENT: production
+  PHISHGUARD_PUBLIC_HOST: ${PHISHGUARD_PUBLIC_HOST:?set the name or IP address people type to open PhishGuard}
+  PHISHGUARD_DB_HOST: db
+  PHISHGUARD_DB_APP_PASSWORD: ${PHISHGUARD_DB_APP_PASSWORD:?run the setup command first}
+  # The worker has no way to the internet. deploy/lookups.yaml changes that.
+  PHISHGUARD_ALLOW_LOOKUPS: "false"
+  PHISHGUARD_MAX_UPLOAD_BYTES: ${PHISHGUARD_MAX_UPLOAD_BYTES:-26214400}
+  PHISHGUARD_MAX_PARTS: ${PHISHGUARD_MAX_PARTS:-100}
+  PHISHGUARD_MAX_DEPTH: ${PHISHGUARD_MAX_DEPTH:-10}
+  PHISHGUARD_MAX_URLS: ${PHISHGUARD_MAX_URLS:-500}
+  PHISHGUARD_ANALYSIS_TIMEOUT_SECONDS: ${PHISHGUARD_ANALYSIS_TIMEOUT_SECONDS:-30}
+  PHISHGUARD_MAX_CONCURRENT_ANALYSES: ${PHISHGUARD_MAX_CONCURRENT_ANALYSES:-2}
+  PHISHGUARD_TRUSTED_AUTHSERV_IDS: ${PHISHGUARD_TRUSTED_AUTHSERV_IDS:-[]}
+  PHISHGUARD_MAX_OPEN_JOBS_PER_USER: ${PHISHGUARD_MAX_OPEN_JOBS_PER_USER:-20}
+  PHISHGUARD_RETENTION_DAYS: ${PHISHGUARD_RETENTION_DAYS:-180}
+  PHISHGUARD_SESSION_IDLE_MINUTES: ${PHISHGUARD_SESSION_IDLE_MINUTES:-60}
+  PHISHGUARD_SESSION_MAX_HOURS: ${PHISHGUARD_SESSION_MAX_HOURS:-12}
+  PHISHGUARD_PASSWORD_LINK_HOURS: ${PHISHGUARD_PASSWORD_LINK_HOURS:-24}
+  PHISHGUARD_LOGIN_WINDOW_MINUTES: ${PHISHGUARD_LOGIN_WINDOW_MINUTES:-15}
+  PHISHGUARD_LOGIN_MAX_PER_ACCOUNT_AND_IP: ${PHISHGUARD_LOGIN_MAX_PER_ACCOUNT_AND_IP:-5}
+  PHISHGUARD_LOGIN_MAX_PER_IP: ${PHISHGUARD_LOGIN_MAX_PER_IP:-30}
+
+services:
+  # The only part that other computers can reach.
+  proxy:
+    <<: *hardened
+    image: phishguard-proxy
+    build: { context: ., target: proxy }
+    # Docker refuses to start this program without the right. Nothing else keeps it.
+    cap_add: [NET_BIND_SERVICE]
+    environment:
+      PHISHGUARD_PUBLIC_HOST: ${PHISHGUARD_PUBLIC_HOST}
+      PHISHGUARD_TLS: ${PHISHGUARD_TLS:-internal}
+    ports: ["80:80", "443:443"]
+    volumes: ["certificates:/data", "proxy-config:/config"]
+    networks: [edge, web]
+    depends_on: { api: { condition: service_healthy } }
+    healthcheck:
+      test: ["CMD", "nc", "-z", "127.0.0.1", "443"]
+      interval: 10s
+      timeout: 3s
+      retries: 6
+    mem_limit: 256m
+    pids_limit: 200
+
+  api:
+    <<: *app
+    environment:
+      <<: *settings
+      # Protects the secrets of the second sign-in step. The worker does not get it.
+      PHISHGUARD_SECRET_KEY: ${PHISHGUARD_SECRET_KEY:?add the line from docs/INSTALLATION.md, step 2}
+    networks: [web, api-data]
+    depends_on: &ready
+      db: { condition: service_healthy }
+      migrate: { condition: service_completed_successfully }
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - import urllib.request as r; r.urlopen("http://127.0.0.1:8000/api/v1/health", timeout=3)
+      interval: 15s
+      timeout: 5s
+      retries: 4
+      start_period: 30s
+      start_interval: 2s
+    mem_limit: 1g
+    pids_limit: 200
+
+  # Reads hostile emails, so it can reach the database and nothing else.
+  worker:
+    <<: *app
+    command: ["python", "-m", "app.worker"]
+    environment: *settings
+    networks: [data]
+    depends_on: *ready
+    # Time to finish the analysis that is running.
+    stop_grace_period: 40s
+    healthcheck:
+      test: ["CMD", "python", "-m", "app.worker.check"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
+      start_interval: 3s
+    mem_limit: 2g
+    pids_limit: 200
+
+  # Updates the tables, then stops. Also runs the other commands:
+  #   docker compose -f compose.production.yaml run --rm migrate create-admin --email … --name …
+  migrate:
+    <<: *app
+    entrypoint: ["python", "-m", "app.cli"]
+    command: ["migrate"]
+    environment:
+      <<: *settings
+      PHISHGUARD_DB_OWNER_PASSWORD: ${PHISHGUARD_DB_OWNER_PASSWORD:?run the setup command first}
+    networks: [data]
+    restart: "no"
+    depends_on: { db: { condition: service_healthy } }
+
+  db:
+    <<: *hardened
+    image: postgres:18.7-alpine@sha256:8b91ad9fee480dd9c050dd82285299bd6922db2a7cf19afb00fdb936ec561ce5
+    user: postgres
+    # Without the details of an error, which can quote an email address.
+    command: ["postgres", "-c", "log_error_verbosity=terse"]
+    environment:
+      POSTGRES_USER: phishguard_owner
+      POSTGRES_DB: phishguard
+      POSTGRES_PASSWORD: ${PHISHGUARD_DB_OWNER_PASSWORD}
+    volumes: ["db:/var/lib/postgresql"]
+    tmpfs: ["/tmp", "/var/run/postgresql:uid=70,gid=70"]
+    shm_size: 128m
+    networks: [data, api-data]
+    healthcheck:
+      # Over the network: during the first setup the server answers on its socket only.
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "phishguard_owner", "-d", "phishguard"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    mem_limit: 1g
+    pids_limit: 300
+
+networks:
+  edge:
+  # No way in or out, except through the proxy.
+  web: { internal: true }
+  data: { internal: true }
+  # Apart from the worker, so that an exploited parser cannot reach the API.
+  api-data: { internal: true }
+
+volumes:
+  db:
+  certificates:
+  proxy-config:

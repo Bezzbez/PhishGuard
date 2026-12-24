@@ -1,0 +1,4 @@
+* text=auto eol=lf
+# Emails are evidence: never rewrite their bytes
+*.eml -text
+*.msg binary

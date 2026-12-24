@@ -1,0 +1,53 @@
+# Secrets and local settings
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+certs/
+compose.override.yaml
+.claude/settings.local.json
+
+# Database backups contain parts of real emails
+*.dump
+*.backup
+backups/
+
+# Emails and datasets: only the synthetic samples may be committed
+*.eml
+*.msg
+*.mbox
+!samples/**/*.eml
+!samples/**/*.msg
+ml/data/
+ml/models/
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+.hypothesis/
+
+# Frontend
+node_modules/
+dist/
+coverage/
+playwright-report/
+test-results/
+*.tsbuildinfo
+
+# Editors and OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+*.log
+
+# Private working files that stay on this computer
+.local/

@@ -1,0 +1,26 @@
+# Development database. Run "uv run python -m app.cli setup" from backend/ first: it writes .env.
+name: phishguard
+services:
+  db:
+    image: postgres:18.7-alpine@sha256:8b91ad9fee480dd9c050dd82285299bd6922db2a7cf19afb00fdb936ec561ce5
+    # Without the details of an error, which can quote an email address.
+    command: ["postgres", "-c", "log_error_verbosity=terse"]
+    environment:
+      POSTGRES_USER: phishguard_owner
+      POSTGRES_DB: phishguard
+      POSTGRES_PASSWORD: ${PHISHGUARD_DB_OWNER_PASSWORD:?run the setup command first}
+    ports:
+      # This computer only.
+      - "127.0.0.1:${PHISHGUARD_DB_PORT:-5432}:5432"
+    volumes:
+      - db:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "phishguard_owner", "-d", "phishguard"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+    security_opt:
+      - no-new-privileges:true
+    restart: unless-stopped
+volumes:
+  db:

@@ -1,0 +1,540 @@
+{
+  "command": "uv run --group ml python ../ml/training/experiment2.py --final --average-limit",
+  "language_model": "intfloat/multilingual-e5-small@614241f622f53c4eeff9890bdc4f31cfecc418b3, 8-bit ONNX",
+  "rules_config": "2026.12.22-3",
+  "choices": {
+    "text, C=0.03": {
+      "recall": 0.5437,
+      "false_positive_rate": 0.0199,
+      "auc_by_fold": [
+        0.7178,
+        0.9806,
+        0.9967,
+        0.9987
+      ]
+    },
+    "text, C=0.1": {
+      "recall": 0.5473,
+      "false_positive_rate": 0.0198,
+      "auc_by_fold": [
+        0.7312,
+        0.981,
+        0.9963,
+        0.9987
+      ]
+    },
+    "text, C=0.3": {
+      "recall": 0.5617,
+      "false_positive_rate": 0.0197,
+      "auc_by_fold": [
+        0.7366,
+        0.9788,
+        0.9954,
+        0.9985
+      ]
+    },
+    "text, C=1.0": {
+      "recall": 0.562,
+      "false_positive_rate": 0.0197,
+      "auc_by_fold": [
+        0.738,
+        0.974,
+        0.9941,
+        0.9977
+      ]
+    },
+    "text and rules, C=0.03": {
+      "recall": 0.5663,
+      "false_positive_rate": 0.0197,
+      "auc_by_fold": [
+        0.732,
+        0.9891,
+        0.9973,
+        0.9993
+      ]
+    },
+    "text and rules, C=0.1": {
+      "recall": 0.568,
+      "false_positive_rate": 0.0196,
+      "auc_by_fold": [
+        0.7453,
+        0.9894,
+        0.997,
+        0.9993
+      ]
+    },
+    "text and rules, C=0.3": {
+      "recall": 0.5635,
+      "false_positive_rate": 0.0195,
+      "auc_by_fold": [
+        0.7534,
+        0.9879,
+        0.9965,
+        0.9993
+      ]
+    },
+    "text and rules, C=1.0": {
+      "recall": 0.5562,
+      "false_positive_rate": 0.0195,
+      "auc_by_fold": [
+        0.7581,
+        0.9843,
+        0.9956,
+        0.999
+      ]
+    }
+  },
+  "chosen": {
+    "kind": "text and rules",
+    "C": 0.1,
+    "limit": 2.4741,
+    "points": 40
+  },
+  "training": {
+    "nazario from 2020": 1350,
+    "spamassassin": 4048,
+    "nazario to 2019": 1173,
+    "enron-inbox": 3144,
+    "phishplens": 464,
+    "apache-lists": 1565
+  },
+  "phishplens_left_out": {
+    "emails": 464,
+    "rules": {
+      "tp": 28,
+      "fn": 304,
+      "fp": 3,
+      "tn": 129,
+      "recall": 0.0843,
+      "false_positive_rate": 0.0227,
+      "precision_on_this_mix": 0.9032,
+      "f1_on_this_mix": 0.1543,
+      "auc": 0.6172
+    },
+    "hybrid": {
+      "tp": 182,
+      "fn": 150,
+      "fp": 46,
+      "tn": 86,
+      "recall": 0.5482,
+      "false_positive_rate": 0.3485,
+      "precision_on_this_mix": 0.7982,
+      "f1_on_this_mix": 0.65
+    },
+    "model": {
+      "tp": 310,
+      "fn": 22,
+      "fp": 96,
+      "tn": 36,
+      "recall": 0.9337,
+      "false_positive_rate": 0.7273,
+      "precision_on_this_mix": 0.7635,
+      "f1_on_this_mix": 0.8401,
+      "auc": 0.7453
+    },
+    "rules_as_sensitive": {
+      "tp": 176,
+      "fn": 156,
+      "fp": 44,
+      "tn": 88,
+      "recall": 0.5301,
+      "false_positive_rate": 0.3333,
+      "precision_on_this_mix": 0.8,
+      "f1_on_this_mix": 0.6377
+    }
+  },
+  "phishplens_with_chosen_limit": {
+    "emails": 464,
+    "rules": {
+      "tp": 28,
+      "fn": 304,
+      "fp": 3,
+      "tn": 129,
+      "recall": 0.0843,
+      "false_positive_rate": 0.0227,
+      "precision_on_this_mix": 0.9032,
+      "f1_on_this_mix": 0.1543,
+      "auc": 0.6172
+    },
+    "hybrid": {
+      "tp": 108,
+      "fn": 224,
+      "fp": 10,
+      "tn": 122,
+      "recall": 0.3253,
+      "false_positive_rate": 0.0758,
+      "precision_on_this_mix": 0.9153,
+      "f1_on_this_mix": 0.48
+    },
+    "model": {
+      "tp": 145,
+      "fn": 187,
+      "fp": 18,
+      "tn": 114,
+      "recall": 0.4367,
+      "false_positive_rate": 0.1364,
+      "precision_on_this_mix": 0.8896,
+      "f1_on_this_mix": 0.5859,
+      "auc": 0.7453
+    },
+    "rules_as_sensitive": {
+      "tp": 77,
+      "fn": 255,
+      "fp": 9,
+      "tn": 123,
+      "recall": 0.2319,
+      "false_positive_rate": 0.0682,
+      "precision_on_this_mix": 0.8953,
+      "f1_on_this_mix": 0.3684
+    }
+  },
+  "other_folds": {
+    "enron-inbox + nazario to 2019": {
+      "emails": 4317,
+      "rules": {
+        "tp": 375,
+        "fn": 798,
+        "fp": 0,
+        "tn": 3144,
+        "recall": 0.3197,
+        "false_positive_rate": 0.0,
+        "precision_on_this_mix": 1.0,
+        "f1_on_this_mix": 0.4845,
+        "auc": 0.9534
+      },
+      "hybrid": {
+        "tp": 878,
+        "fn": 295,
+        "fp": 4,
+        "tn": 3140,
+        "recall": 0.7485,
+        "false_positive_rate": 0.0013,
+        "precision_on_this_mix": 0.9955,
+        "f1_on_this_mix": 0.8545
+      },
+      "model": {
+        "tp": 914,
+        "fn": 259,
+        "fp": 13,
+        "tn": 3131,
+        "recall": 0.7792,
+        "false_positive_rate": 0.0041,
+        "precision_on_this_mix": 0.986,
+        "f1_on_this_mix": 0.8705,
+        "auc": 0.9894
+      },
+      "rules_as_sensitive": {
+        "tp": 729,
+        "fn": 444,
+        "fp": 2,
+        "tn": 3142,
+        "recall": 0.6215,
+        "false_positive_rate": 0.0006,
+        "precision_on_this_mix": 0.9973,
+        "f1_on_this_mix": 0.7658
+      }
+    },
+    "nazario from 2020 + spamassassin": {
+      "emails": 5398,
+      "rules": {
+        "tp": 676,
+        "fn": 674,
+        "fp": 6,
+        "tn": 4042,
+        "recall": 0.5007,
+        "false_positive_rate": 0.0015,
+        "precision_on_this_mix": 0.9912,
+        "f1_on_this_mix": 0.6654,
+        "auc": 0.8919
+      },
+      "hybrid": {
+        "tp": 878,
+        "fn": 472,
+        "fp": 6,
+        "tn": 4042,
+        "recall": 0.6504,
+        "false_positive_rate": 0.0015,
+        "precision_on_this_mix": 0.9932,
+        "f1_on_this_mix": 0.786
+      },
+      "model": {
+        "tp": 756,
+        "fn": 594,
+        "fp": 0,
+        "tn": 4048,
+        "recall": 0.56,
+        "false_positive_rate": 0.0,
+        "precision_on_this_mix": 1.0,
+        "f1_on_this_mix": 0.7179,
+        "auc": 0.997
+      },
+      "rules_as_sensitive": {
+        "tp": 676,
+        "fn": 674,
+        "fp": 6,
+        "tn": 4042,
+        "recall": 0.5007,
+        "false_positive_rate": 0.0015,
+        "precision_on_this_mix": 0.9912,
+        "f1_on_this_mix": 0.6654
+      }
+    },
+    "apache-lists + nazario to 2019": {
+      "emails": 2738,
+      "rules": {
+        "tp": 375,
+        "fn": 798,
+        "fp": 0,
+        "tn": 1565,
+        "recall": 0.3197,
+        "false_positive_rate": 0.0,
+        "precision_on_this_mix": 1.0,
+        "f1_on_this_mix": 0.4845,
+        "auc": 0.8807
+      },
+      "hybrid": {
+        "tp": 831,
+        "fn": 342,
+        "fp": 0,
+        "tn": 1565,
+        "recall": 0.7084,
+        "false_positive_rate": 0.0,
+        "precision_on_this_mix": 1.0,
+        "f1_on_this_mix": 0.8293
+      },
+      "model": {
+        "tp": 832,
+        "fn": 341,
+        "fp": 0,
+        "tn": 1565,
+        "recall": 0.7093,
+        "false_positive_rate": 0.0,
+        "precision_on_this_mix": 1.0,
+        "f1_on_this_mix": 0.8299,
+        "auc": 0.9993
+      },
+      "rules_as_sensitive": {
+        "tp": 396,
+        "fn": 777,
+        "fp": 0,
+        "tn": 1565,
+        "recall": 0.3376,
+        "false_positive_rate": 0.0,
+        "precision_on_this_mix": 1.0,
+        "f1_on_this_mix": 0.5048
+      }
+    }
+  },
+  "final": {
+    "all": {
+      "emails": 1298,
+      "rules": {
+        "tp": 51,
+        "fn": 922,
+        "fp": 0,
+        "tn": 325,
+        "recall": 0.0524,
+        "false_positive_rate": 0.0,
+        "precision_on_this_mix": 1.0,
+        "f1_on_this_mix": 0.0996,
+        "auc": 0.853
+      },
+      "hybrid": {
+        "tp": 208,
+        "fn": 765,
+        "fp": 7,
+        "tn": 318,
+        "recall": 0.2138,
+        "false_positive_rate": 0.0215,
+        "precision_on_this_mix": 0.9674,
+        "f1_on_this_mix": 0.3502
+      },
+      "model": {
+        "tp": 216,
+        "fn": 757,
+        "fp": 7,
+        "tn": 318,
+        "recall": 0.222,
+        "false_positive_rate": 0.0215,
+        "precision_on_this_mix": 0.9686,
+        "f1_on_this_mix": 0.3612,
+        "auc": 0.9511
+      },
+      "rules_as_sensitive": {
+        "tp": 285,
+        "fn": 688,
+        "fp": 2,
+        "tn": 323,
+        "recall": 0.2929,
+        "false_positive_rate": 0.0062,
+        "precision_on_this_mix": 0.993,
+        "f1_on_this_mix": 0.4524
+      }
+    },
+    "phishing-pot-2": {
+      "emails": 883,
+      "rules": {
+        "tp": 51,
+        "fn": 832,
+        "fp": 0,
+        "tn": 0,
+        "recall": 0.0578
+      },
+      "hybrid": {
+        "tp": 179,
+        "fn": 704,
+        "fp": 0,
+        "tn": 0,
+        "recall": 0.2027
+      },
+      "model": {
+        "tp": 187,
+        "fn": 696,
+        "fp": 0,
+        "tn": 0,
+        "recall": 0.2118
+      }
+    },
+    "python-lists": {
+      "emails": 295,
+      "rules": {
+        "tp": 0,
+        "fn": 0,
+        "fp": 0,
+        "tn": 295,
+        "false_positive_rate": 0.0
+      },
+      "hybrid": {
+        "tp": 0,
+        "fn": 0,
+        "fp": 0,
+        "tn": 295,
+        "false_positive_rate": 0.0
+      },
+      "model": {
+        "tp": 0,
+        "fn": 0,
+        "fp": 0,
+        "tn": 295,
+        "false_positive_rate": 0.0
+      }
+    },
+    "sicurre-legitimate": {
+      "emails": 30,
+      "rules": {
+        "tp": 0,
+        "fn": 0,
+        "fp": 0,
+        "tn": 30,
+        "false_positive_rate": 0.0
+      },
+      "hybrid": {
+        "tp": 0,
+        "fn": 0,
+        "fp": 7,
+        "tn": 23,
+        "false_positive_rate": 0.2333
+      },
+      "model": {
+        "tp": 0,
+        "fn": 0,
+        "fp": 7,
+        "tn": 23,
+        "false_positive_rate": 0.2333
+      }
+    },
+    "sicurre-phishing": {
+      "emails": 90,
+      "rules": {
+        "tp": 0,
+        "fn": 90,
+        "fp": 0,
+        "tn": 0,
+        "recall": 0.0
+      },
+      "hybrid": {
+        "tp": 29,
+        "fn": 61,
+        "fp": 0,
+        "tn": 0,
+        "recall": 0.3222
+      },
+      "model": {
+        "tp": 29,
+        "fn": 61,
+        "fp": 0,
+        "tn": 0,
+        "recall": 0.3222
+      }
+    },
+    "sicurre, both labels": {
+      "emails": 120,
+      "rules": {
+        "tp": 0,
+        "fn": 90,
+        "fp": 0,
+        "tn": 30,
+        "recall": 0.0,
+        "false_positive_rate": 0.0,
+        "precision_on_this_mix": null,
+        "f1_on_this_mix": 0.0,
+        "auc": 0.5
+      },
+      "hybrid": {
+        "tp": 29,
+        "fn": 61,
+        "fp": 7,
+        "tn": 23,
+        "recall": 0.3222,
+        "false_positive_rate": 0.2333,
+        "precision_on_this_mix": 0.8056,
+        "f1_on_this_mix": 0.4603
+      },
+      "model": {
+        "tp": 29,
+        "fn": 61,
+        "fp": 7,
+        "tn": 23,
+        "recall": 0.3222,
+        "false_positive_rate": 0.2333,
+        "precision_on_this_mix": 0.8056,
+        "f1_on_this_mix": 0.4603,
+        "auc": 0.6648
+      },
+      "rules_as_sensitive": {
+        "tp": 0,
+        "fn": 90,
+        "fp": 0,
+        "tn": 30,
+        "recall": 0.0,
+        "false_positive_rate": 0.0,
+        "precision_on_this_mix": null,
+        "f1_on_this_mix": 0.0
+      }
+    },
+    "phishing-pot-2, English": {
+      "emails": 520,
+      "rules": {
+        "tp": 36,
+        "fn": 484,
+        "fp": 0,
+        "tn": 0,
+        "recall": 0.0692
+      },
+      "hybrid": {
+        "tp": 113,
+        "fn": 407,
+        "fp": 0,
+        "tn": 0,
+        "recall": 0.2173
+      },
+      "model": {
+        "tp": 107,
+        "fn": 413,
+        "fp": 0,
+        "tn": 0,
+        "recall": 0.2058
+      }
+    }
+  }
+}

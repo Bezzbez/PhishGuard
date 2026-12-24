@@ -1,0 +1,35 @@
+{
+	admin off
+	# PhishGuard explains how to trust its certificate. The container cannot install it.
+	skip_install_trust
+	# Browsers send no name when the address is an IP number.
+	default_sni {$PHISHGUARD_PUBLIC_HOST}
+	# When PhishGuard does not answer, the error names the request. A search can hold an address.
+	log {
+		format filter {
+			wrap json
+			fields {
+				request>uri delete
+				request>headers delete
+			}
+		}
+	}
+	servers {
+		protocols h1 h2
+		timeouts {
+			read_header 10s
+			read_body 5m
+			idle 2m
+		}
+	}
+}
+
+{$PHISHGUARD_PUBLIC_HOST} {
+	tls {$PHISHGUARD_TLS}
+	# Only files that are the same for everyone. Compressing private answers can leak them.
+	@files path /assets/*
+	encode @files zstd gzip
+	header @files Cache-Control "public, max-age=31536000, immutable"
+	reverse_proxy api:8000
+	header -Server
+}

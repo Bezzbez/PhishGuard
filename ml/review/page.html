@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="{{policy}}">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Label emails</title>
+<style>
+:root { --bg: #0d0f11; --ink: #eef1f1; --muted: #9aa6ab; --line: #2a3035; --sheet: #e8ecec; --dark: #14181a; --accent: #7fdcee; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.55 system-ui, "Segoe UI", sans-serif; }
+header, main { max-width: 1400px; margin: 0 auto; padding: 1rem clamp(1rem, 3vw, 2rem); }
+header { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; align-items: center; border-bottom: 1px solid var(--line); }
+h1 { font-size: 1.1rem; margin: 0; }
+progress { flex: 1; min-width: 8rem; height: .5rem; accent-color: var(--accent); }
+main { display: grid; gap: 2rem; grid-template-columns: minmax(0, 1fr) 23rem; align-items: start; }
+#email { background: var(--sheet); color: var(--dark); padding: clamp(1rem, 3vw, 2.2rem); min-width: 0; }
+#email h2 { margin: 0 0 1rem; font-size: 1.6rem; line-height: 1.2; overflow-wrap: anywhere; }
+#email h3 { margin: 1.8rem 0 .4rem; font-size: 1rem; }
+dl { display: grid; grid-template-columns: 6rem minmax(0, 1fr); gap: .2rem 1rem; margin: 0; }
+dt { color: #4d5a60; } dd { margin: 0; overflow-wrap: anywhere; }
+#text { white-space: pre-wrap; overflow-wrap: anywhere; margin-top: 1.4rem; padding-top: 1.4rem; border-top: 1px solid #b9c2c4; max-height: 60vh; overflow: auto; }
+#email ul { margin: 0; padding: 0; list-style: none; } #email li { padding: .4rem 0; border-top: 1px solid #c8d0d1; overflow-wrap: anywhere; }
+code { font: .9rem/1.4 ui-monospace, Consolas, monospace; }
+aside { position: sticky; top: 1rem; }
+fieldset { border: 0; margin: 0; padding: 0; } legend { font-size: 1.3rem; font-weight: 600; margin-bottom: .6rem; padding: 0; }
+.choice { display: flex; gap: .8rem; padding: .65rem .8rem; border: 1px solid var(--line); margin-bottom: .5rem; cursor: pointer; }
+.choice:has(input:checked) { border-color: var(--accent); background: #162226; }
+.choice small { display: block; color: var(--muted); }
+input[type=radio], input[type=checkbox] { width: 1.2rem; height: 1.2rem; flex: none; margin-top: .2rem; accent-color: var(--accent); }
+textarea { width: 100%; min-height: 4rem; background: #15191c; color: inherit; border: 1px solid #59656b; padding: .6rem; font: inherit; }
+button { min-height: 2.8rem; padding: 0 1.1rem; font: inherit; font-weight: 600; cursor: pointer; background: var(--accent); color: #08262c; border: 0; }
+button.plain { background: none; color: var(--accent); padding: 0 .4rem; } button:disabled { opacity: .45; cursor: default; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; } #email :focus-visible { outline-color: #0b6273; }
+.row { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; margin-top: 1rem; }
+.muted { color: var(--muted); } details { margin-top: 1.4rem; border-top: 1px solid var(--line); padding-top: 1rem; }
+summary { cursor: pointer; font-weight: 600; } details li { margin: .5rem 0; } details ul { padding-left: 1.1rem; }
+[hidden] { display: none !important; }
+@media (max-width: 900px) { main { grid-template-columns: minmax(0, 1fr); } aside { position: static; } #text { max-height: none; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Label emails</h1>
+  <progress id="bar" aria-label="Emails labelled"></progress>
+  <span id="count" role="status"></span>
+  <button id="save" class="plain" type="button">Save my answers as a file</button>
+</header>
+<main>
+  <article id="email" aria-label="Email" tabindex="-1">
+    <h2 id="subject"></h2>
+    <dl id="facts"></dl>
+    <div id="text" tabindex="0" role="region" aria-label="Text of the email"></div>
+    <section id="links-part"><h3>Links (they cannot be clicked)</h3><ul id="links"></ul></section>
+    <section id="files-part"><h3>Attached files (names only)</h3><ul id="files"></ul></section>
+  </article>
+  <aside>
+    <form id="form">
+      <fieldset>
+        <legend>What is this email?</legend>
+        <label class="choice"><input type="radio" name="label" value="PHISHING"><span>1. Phishing<small>Pretends or deceives to get passwords, codes, data or a payment</small></span></label>
+        <label class="choice"><input type="radio" name="label" value="LEGITIMATE"><span>2. Legitimate<small>Genuine: notices, receipts, work mail, newsletters someone signed up for</small></span></label>
+        <label class="choice"><input type="radio" name="label" value="SPAM_NON_PHISHING"><span>3. Spam<small>Unwanted advertising, without pretending to be someone else</small></span></label>
+        <label class="choice"><input type="radio" name="label" value="OTHER_FRAUD"><span>4. Other fraud<small>Inheritance, “I hacked you”, investment schemes</small></span></label>
+        <label class="choice"><input type="radio" name="label" value="UNCERTAIN"><span>5. Cannot tell<small>The email does not show enough</small></span></label>
+      </fieldset>
+      <label class="row"><input type="checkbox" id="doubt"> I have doubts about my answer</label>
+      <p><label for="note">Why? (optional, a few words)</label><textarea id="note" maxlength="500"></textarea></p>
+      <div class="row">
+        <button id="next" type="submit">Save and next</button>
+        <button id="back" class="plain" type="button">Back</button>
+      </div>
+      <p class="muted">Keys: 1 to 5, then Enter. Answers are kept in this browser, so you can stop at any time.</p>
+    </form>
+    <details>
+      <summary>Help with difficult ones</summary>
+      <ul>
+        <li>Pressure, bad spelling, links or files alone do <strong>not</strong> make an email phishing.</li>
+        <li>Fake payment problem, fake parcel fee, fake boss, “confirm your wallet”: <strong>phishing</strong>.</li>
+        <li>Casino or insurance offer under its own name: <strong>spam</strong>.</li>
+        <li>“You won a phone” in the name of a known shop: <strong>phishing</strong>.</li>
+        <li>A rich stranger wants to give you money: <strong>other fraud</strong>.</li>
+        <li>Tries to make you open a harmful file: <strong>phishing</strong> if it pretends to come from someone else, otherwise <strong>other fraud</strong>.</li>
+        <li>Only an image or a bare link: <strong>cannot tell</strong>.</li>
+        <li>Compare the sender's address with who the email says it is from. Do not look up addresses or links online.</li>
+        <li>Some names are replaced, for example with [recipient]. That is not a sign of anything.</li>
+      </ul>
+    </details>
+  </aside>
+</main>
+<script type="application/json" id="data">{{data}}</script>
+<script>
+"use strict";
+// Emails are only ever added as text, never as HTML.
+const { batch, emails } = JSON.parse(document.getElementById("data").textContent);
+const $ = (id) => document.getElementById(id);
+const store = "label-emails-" + batch;
+let answers = {};
+try { answers = JSON.parse(localStorage.getItem(store)) || {}; } catch { answers = {}; }
+const firstOpen = () => emails.findIndex((e) => !answers[e.id]);
+let at = Math.max(0, firstOpen());
+
+function add(parent, tag, text) {
+  const node = document.createElement(tag);
+  node.textContent = text;
+  parent.append(node);
+  return node;
+}
+function fact(name, value) {
+  if (!value) return;
+  add($("facts"), "dt", name);
+  add($("facts"), "dd", value);
+}
+function show() {
+  const e = emails[at];
+  $("subject").textContent = e.subject || "(no subject)";
+  for (const id of ["facts", "links", "files"]) $(id).replaceChildren();
+  fact("From", e.from.join(", ") || "(no sender)");
+  fact("Reply to", e.reply_to.join(", "));
+  fact("Date", e.date);
+  $("text").textContent = (e.text.trim() || "(This email has no text. It may only be an image.)") + (e.shortened ? "\n\n(The rest is left out.)" : "");
+  $("text").scrollTop = 0;
+  for (const link of e.links) {
+    const row = add($("links"), "li", link.source.includes("QR") ? "QR code: " : link.text ? "“" + link.text + "” leads to " : "");
+    add(row, "code", link.to);
+  }
+  if (e.more_links) add($("links"), "li", "and " + e.more_links + " more");
+  for (const name of e.files) add($("files"), "li", name);
+  for (const name of e.inside) add($("files"), "li", "Another email: " + (name || "(no subject)"));
+  $("links-part").hidden = !e.links.length;
+  $("files-part").hidden = !e.files.length && !e.inside.length;
+  const old = answers[e.id];
+  for (const box of document.getElementsByName("label")) box.checked = old?.label === box.value;
+  $("doubt").checked = old?.sure === false;
+  $("note").value = old?.note || "";
+  $("back").disabled = at === 0;
+  progress();
+}
+function progress(message) {
+  const done = emails.filter((e) => answers[e.id]).length;
+  $("bar").max = emails.length;
+  $("bar").value = done;
+  $("count").textContent = message || "Email " + (at + 1) + " of " + emails.length + ". " + done + " done.";
+  $("next").disabled = !document.querySelector("input[name=label]:checked");
+}
+$("form").addEventListener("change", () => progress());
+$("form").addEventListener("submit", (event) => {
+  event.preventDefault();
+  const label = document.querySelector("input[name=label]:checked");
+  if (!label) return;
+  answers[emails[at].id] = { label: label.value, sure: !$("doubt").checked, note: $("note").value.trim(), at: new Date().toISOString() };
+  try { localStorage.setItem(store, JSON.stringify(answers)); }
+  catch { progress("This browser cannot keep answers. Save them as a file now."); return; }
+  if (at < emails.length - 1) { at += 1; show(); $("email").focus({ preventScroll: true }); window.scrollTo(0, 0); }
+  else progress();
+  if (firstOpen() === -1) progress("All done. Now save your answers as a file.");
+});
+$("back").addEventListener("click", () => { at -= 1; show(); });
+$("save").addEventListener("click", () => {
+  const file = new Blob([JSON.stringify({ batch, answers }, null, 1)], { type: "application/json" });
+  const link = document.createElement("a");
+  link.href = URL.createObjectURL(file);
+  link.download = "email-labels-" + batch + ".json";
+  link.click();
+  URL.revokeObjectURL(link.href);
+});
+document.addEventListener("keydown", (event) => {
+  if (event.target.tagName === "TEXTAREA" || event.ctrlKey || event.altKey || event.metaKey) return;
+  const box = document.getElementsByName("label")[Number(event.key) - 1];
+  if (box) { box.checked = true; box.focus(); progress(); }
+});
+show();
+</script>
+</body>
+</html>

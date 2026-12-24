@@ -1,0 +1,11 @@
+# Gives the worker a way to a DNS server, for the optional DKIM lookup. It then also has a way to
+# the rest of the internet, unless your firewall limits it. Add this file to every command:
+#   docker compose -f compose.production.yaml -f deploy/lookups.yaml up -d --wait
+services:
+  api:
+    environment: { PHISHGUARD_ALLOW_LOOKUPS: "true" }
+  worker:
+    environment: { PHISHGUARD_ALLOW_LOOKUPS: "true" }
+    networks: [data, lookups]
+networks:
+  lookups:

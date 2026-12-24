@@ -1,0 +1,183 @@
+{
+  "rules_config": "2026.12.22-3",
+  "split": "unseen",
+  "flagged_means": [
+    "CRITICAL",
+    "HIGH"
+  ],
+  "datasets": {
+    "phishing-pot": {
+      "label": "phishing",
+      "sha256": "b4253f25fa8bd33ae2dfa803150b893a32991fc96f7b1a0802658988fa7b0646",
+      "emails": 1489,
+      "exact_duplicates_removed": 11,
+      "flagged": 93,
+      "flagged_rate": 0.0625,
+      "classes": {
+        "CRITICAL": 4,
+        "HIGH": 89,
+        "INSUFFICIENT_EVIDENCE": 18,
+        "LOW": 1147,
+        "MEDIUM": 231
+      },
+      "rule_rates": {
+        "sender_return_path_mismatch": 0.2801,
+        "content_hidden_text": 0.2565,
+        "sender_reply_to_mismatch": 0.1927,
+        "url_shortener": 0.0974,
+        "content_image_only": 0.0698,
+        "sender_from_invalid": 0.0638,
+        "url_brand_in_host": 0.0484,
+        "sender_brand_display_name": 0.0477,
+        "url_free_hosting": 0.0443,
+        "sender_message_id_anomaly": 0.0376,
+        "url_recipient_in_link": 0.0336,
+        "url_userinfo": 0.0322,
+        "sender_reply_to_freemail": 0.0309,
+        "content_generic_greeting": 0.0302,
+        "url_text_mismatch": 0.0296,
+        "content_brand_claim": 0.0248,
+        "content_credential_link": 0.0242,
+        "content_urgent_credentials": 0.0201,
+        "url_open_redirect": 0.0181,
+        "sender_date_anomaly": 0.0181,
+        "url_ip_host": 0.0114,
+        "url_punycode": 0.0094,
+        "content_mixed_script": 0.0081,
+        "content_form": 0.0034,
+        "sender_address_in_display_name": 0.0034,
+        "sender_lookalike_domain": 0.0027,
+        "url_recipient_fragment": 0.002,
+        "url_site_internals": 0.002,
+        "content_document_lure": 0.0013,
+        "content_callback": 0.0007,
+        "attachment_html": 0.0007
+      }
+    },
+    "phishplens-phishing": {
+      "label": "phishing",
+      "sha256": "0074fea6e653a280ba826e4a1b635687b96ec3bfd0d9294fe60e20a0d6e9f83e",
+      "emails": 369,
+      "exact_duplicates_removed": 8,
+      "flagged": 35,
+      "flagged_rate": 0.0949,
+      "classes": {
+        "CRITICAL": 6,
+        "HIGH": 29,
+        "INSUFFICIENT_EVIDENCE": 4,
+        "LOW": 259,
+        "MEDIUM": 71
+      },
+      "rule_rates": {
+        "sender_message_id_anomaly": 1.0,
+        "url_free_hosting": 0.1192,
+        "sender_return_path_mismatch": 0.1003,
+        "sender_reply_to_mismatch": 0.0813,
+        "sender_reply_to_freemail": 0.0759,
+        "sender_claims_recipient_org": 0.0623,
+        "content_urgent_credentials": 0.0596,
+        "url_text_mismatch": 0.0569,
+        "url_brand_in_host": 0.0488,
+        "content_generic_greeting": 0.0461,
+        "content_credential_link": 0.0298,
+        "sender_brand_display_name": 0.0298,
+        "sender_date_anomaly": 0.0244,
+        "content_mixed_script": 0.0244,
+        "content_image_only": 0.019,
+        "url_shortener": 0.019,
+        "attachment_html": 0.0163,
+        "content_hidden_text": 0.0136,
+        "sender_from_invalid": 0.0136,
+        "sender_address_in_display_name": 0.0136,
+        "url_open_redirect": 0.0108,
+        "url_recipient_fragment": 0.0108,
+        "content_brand_claim": 0.0108,
+        "url_site_internals": 0.0108,
+        "attachment_archive": 0.0108,
+        "url_recipient_in_link": 0.0108,
+        "content_document_lure": 0.0081,
+        "url_punycode": 0.0027,
+        "sender_lookalike_domain": 0.0027
+      }
+    },
+    "phishplens-legitimate": {
+      "label": "legitimate",
+      "sha256": "0074fea6e653a280ba826e4a1b635687b96ec3bfd0d9294fe60e20a0d6e9f83e",
+      "emails": 135,
+      "exact_duplicates_removed": 0,
+      "flagged": 3,
+      "flagged_rate": 0.0222,
+      "classes": {
+        "HIGH": 3,
+        "INSUFFICIENT_EVIDENCE": 4,
+        "LOW": 112,
+        "MEDIUM": 16
+      },
+      "rule_rates": {
+        "sender_message_id_anomaly": 1.0,
+        "sender_return_path_mismatch": 0.2,
+        "content_hidden_text": 0.1037,
+        "sender_reply_to_mismatch": 0.0593,
+        "content_credential_link": 0.0519,
+        "url_text_mismatch": 0.0444,
+        "content_brand_claim": 0.0296,
+        "url_free_hosting": 0.0222,
+        "sender_date_anomaly": 0.0222,
+        "content_urgent_credentials": 0.0222,
+        "url_open_redirect": 0.0222,
+        "content_image_only": 0.0148,
+        "sender_from_invalid": 0.0074,
+        "sender_lookalike_domain": 0.0074,
+        "attachment_html": 0.0074,
+        "sender_reply_to_freemail": 0.0074,
+        "content_document_lure": 0.0074,
+        "sender_address_in_display_name": 0.0074,
+        "url_site_internals": 0.0074,
+        "url_shortener": 0.0074,
+        "sender_brand_display_name": 0.0074
+      }
+    },
+    "apache-lists": {
+      "label": "legitimate",
+      "sha256": "d3ea035c0d3ccf2841cb510b6e4d1d91123ad30b1cfdfaf1220634e5b2a1614c",
+      "emails": 1818,
+      "exact_duplicates_removed": 6,
+      "flagged": 0,
+      "flagged_rate": 0.0,
+      "classes": {
+        "INSUFFICIENT_EVIDENCE": 192,
+        "LOW": 1587,
+        "MEDIUM": 39
+      },
+      "rule_rates": {
+        "sender_return_path_mismatch": 0.6012,
+        "sender_reply_to_mismatch": 0.4609,
+        "sender_lookalike_domain": 0.0077,
+        "url_free_hosting": 0.0072,
+        "url_shortener": 0.005,
+        "url_ip_host": 0.0044,
+        "content_credential_link": 0.0033,
+        "url_text_mismatch": 0.0022,
+        "sender_date_anomaly": 0.0017,
+        "attachment_archive": 0.0017,
+        "url_open_redirect": 0.0017,
+        "url_unusual_scheme": 0.0017,
+        "content_mixed_script": 0.0017,
+        "content_brand_claim": 0.0006
+      }
+    }
+  },
+  "summary": {
+    "recall": 0.0689,
+    "false_positive_rate": 0.0015,
+    "precision_on_this_mix": 0.9771,
+    "confusion": {
+      "tp": 128,
+      "fn": 1730,
+      "fp": 3,
+      "tn": 1950
+    },
+    "seconds_median": 0.0077,
+    "seconds_max": 0.526
+  }
+}

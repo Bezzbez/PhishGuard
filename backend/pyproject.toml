@@ -1,0 +1,65 @@
+[project]
+name = "phishguard-backend"
+version = "0.1.0"
+requires-python = ">=3.14"
+license = "MIT"
+dependencies = [
+    "alembic>=1.20.1",
+    "argon2-cffi>=25.1.0",
+    "cryptography>=51.0.1",
+    "dkimpy>=1.1.8",
+    "dnspython>=2.9.2",
+    "fastapi>=0.168.4",
+    "pillow>=13.0.0",
+    "psycopg[binary]>=3.3.10",
+    "publicsuffixlist>=1.1.2.20261222",
+    "pydantic>=2.14.4",
+    "pydantic-settings>=2.16.4",
+    "reportlab>=5.2.0",
+    "sqlalchemy>=2.1.10",
+    "uvicorn>=0.58.0",
+    "zxing-cpp>=3.2.2",
+]
+
+[dependency-groups]
+dev = [
+    "bandit>=1.9.4",
+    "httpx>=0.29.0",
+    "hypothesis>=6.177.3",
+    "mypy>=2.5.0",
+    "pip-audit>=2.10.1",
+    "pytest>=9.2.0",
+    "python-oxmsg>=0.0.2",
+    "ruff>=0.17.8",
+]
+ml = [
+    "onnxruntime>=1.32.0",
+    "scikit-learn>=1.10.0",
+    "tokenizers>=1.0.0",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py314"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "S", "C4", "SIM", "RUF", "PT"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S101", "RUF001"]
+"**/test_*.py" = ["S101"]
+"tests/test_rules.py" = ["S101", "RUF001", "E501"]
+# Phrase tables read better with one idea per line.
+"app/engine/content/text.py" = ["E501"]
+# Both kinds of apostrophe occur in real emails.
+"app/engine/content/french.py" = ["E501", "RUF001"]
+"app/engine/content/lures.py" = ["E501", "RUF001"]
+
+[tool.mypy]
+strict = true
+files = ["app", "tests"]
+plugins = ["pydantic.mypy"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

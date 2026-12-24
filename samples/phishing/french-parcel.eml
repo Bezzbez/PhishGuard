@@ -1,0 +1,14 @@
+Received: from mail.colis-relais.test (mail.colis-relais.test [192.0.2.10]) by mx.example.com; Tue, 08 Dec 2026 09:15:04 +0000
+Date: Tue, 08 Dec 2026 09:15:00 +0000
+Message-ID: <p8@colis-relais.test>
+MIME-Version: 1.0
+From: Suivi Colis <notification@colis-relais.test>
+To: Sam Lee <sam@example.com>
+Subject: Votre colis est en attente
+Content-Type: text/html; charset=utf-8
+
+<html><body><p>Cher client,</p>
+<p>Votre colis Chronopost est en attente dans notre dépôt. Des frais de livraison de 1,99 € restent à régler.</p>
+<p>Veuillez confirmer votre adresse sous 48 heures, faute de quoi le colis sera retourné à l'expéditeur.</p>
+<p><a href="https://suivi.colis-relais.test/regler">Régler les frais</a></p>
+<p>Le service client</p></body></html>

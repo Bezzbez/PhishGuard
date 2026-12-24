@@ -1,0 +1,415 @@
+{
+ "batch": "2026-12-23-a",
+ "reviewer": "project owner",
+ "note": "Hashes and labels only, no email content. Original labels are the publishers'.",
+ "labels": [
+  {
+   "sha256": "9a6520074e857bf6c93771b20b5534e041b771ce1405c46c86a7fbd07733cb21",
+   "source": "phishing-pot",
+   "original": "phishing",
+   "confirmed": "PHISHING",
+   "sure": true,
+   "at": "2026-12-23"
+  },
+  {
+   "sha256": "ca299e8328889861c334949bf8cdbc6098c3f0a9c81e272d1b0d1cfac2e97469",
+   "source": "phishing-pot",
+   "original": "phishing",
+   "confirmed": "PHISHING",
+   "sure": true,
+   "at": "2026-12-23"
+  },
+  {
+   "sha256": "691ed824e5011fd84bba7278b05ceb0929d1cae3eaa07c2a06b4037ee8766d92",
+   "source": "phishing-pot",
+   "original": "phishing",
+   "confirmed": "PHISHING",
+   "sure": true,
+   "at": "2026-12-23"
+  },
+  {
+   "sha256": "0749a6e76fb3dc814e40afee36643cff50ac42482a4473df2632b25b62ac87a5",
+   "source": "nazario-2025",
+   "original": "phishing",
+   "confirmed": "PHISHING",
+   "sure": true,
+   "at": "2026-12-23"
+  },
+  {
+   "sha256": "07d3be237da0d2d9454113eaf21d7cf2cde38988c6cf83fdc0adf2331dafe39b",
+   "source": "nazario-2025",
+   "original": "phishing",
+   "confirmed": "PHISHING",
+   "sure": true,
+   "at": "2026-12-23"
+  },
+  {
+   "sha256": "1daecb90151e76612fda79511f3daacabc82a598a4a20622e7a83cf3609dfd50",
+   "source": "phishplens-legitimate",
+   "original": "legitimate",
+   "confirmed": "LEGITIMATE",
+   "sure": true,
+   "at": "2026-12-23"
+  },
+  {
+   "sha256": "06b26a0ccacf117abbc2c1c05b6c91a34fd1f25099588ea1acd203df62ff55e9",
+   "source": "nazario-2025",
+   "original": "phishing",
+   "confirmed": "PHISHING",
+   "sure": true,
+   "at": "2026-12-23"
+  },
+  {
+   "sha256": "01788858e1931bb31112ac04fae99c4f0d9586404c6b17d1d7e2caa44ce04c9f",
+   "source": "nazario-2025",
+   "original": "phishing",
+   "confirmed": "PHISHING",
+   "sure": true,
+   "at": "2026-12-23"
+  },
+  {
+   "sha256": "9eabd976423ce6b792afffd8ef993ee3fb2ea9076d5006f8b124b71f6275ae81",
+   "source": "phishing-pot",
+   "original": "phishing",
+   "confirmed": "PHISHING",
+   "sure": true,
+   "at": "2026-12-23"
+  },
+  {
+   "sha256": "054fdefc5aed56ab06e08b91770cb18ef64669617591996ddccc9d1d484a9ac0",
+   "source": "phishplens-phishing",
+   "original": "phishing",
+   "confirmed": "PHISHING",
+   "sure": true,
+   "at": "2026-12-23"
+  },
+  {
+   "sha256": "9924993ffdccdbddfa3189366e1a7b9b3d4d8cff41dadaa2675ff281df6aa9fa",
+   "source": "phishing-pot",
+   "original": "phishing",
+   "confirmed": "PHISHING",
+   "sure": true,
+   "at": "2026-12-23"
+  },
+  {
+   "sha256": "2f00ee91feaed28a02aba76707c7696b057a148369d12f55846804bb6b74127f",
+   "source": "phishplens-legitimate",
+   "original": "legitimate",
+   "confirmed": "PHISHING",
+   "sure": true,
+   "at": "2026-12-23"
+  },
+  {
+   "sha256": "0dcf64cf8bb43a49e08125e9171445fbdea2a558b18e688943bd91443757ff4e",
+   "source": "nazario-2025",
+   "original": "phishing",
+   "confirmed": "PHISHING",
+   "sure": true,
+   "at": "2026-12-23"
+  },
+  {
+   "sha256": "20302bd5accf70d81712915d6b3eb9b9a750d90bc0c55bf40ada2d7f1e198c09",
+   "source": "phishplens-legitimate",
+   "original": "legitimate",
+   "confirmed": "PHISHING",
+   "sure": true,
+   "at": "2026-12-23"
+  },
+  {
+   "sha256": "094b6134ec7a61d344d4ee9e747560b61d2d88d3ece42acc8d7e59fe0b70e473",
+   "source": "phishplens-legitimate",
+   "original": "legitimate",
+   "confirmed": "UNCERTAIN",
+   "sure": true,
+   "at": "2026-12-23"
+  },
+  {
+   "sha256": "135f3b4442e117840f62f4db8a635f81139a2610be00a7d685240682e63793ec",
+   "source": "phishplens-phishing",
+   "original": "phishing",
+   "confirmed": "PHISHING",
+   "sure": true,
+   "at": "2026-12-23"
+  },
+  {
+   "sha256": "1933251f2759ddf2f766c9554dd561a5fbd786df5f3a0596fbcd1c8ba42dd474",
+   "source": "phishplens-legitimate",
+   "original": "legitimate",
+   "confirmed": "UNCERTAIN",
+   "sure": true,
+   "at": "2026-12-23"
+  },
+  {
+   "sha256": "310cf537a42bd795f8309b37adcdf24279da45551abac1d7b037db60d7e915bf",
+   "source": "phishing-pot",
+   "original": "phishing",
+   "confirmed": "LEGITIMATE",
+   "sure": true,
+   "at": "2026-12-23"
+  },
+  {
+   "sha256": "b0a295430d5612057e18773c198a681c6b7993c450bd865a1ca8886f9965f3eb",
+   "source": "phishing-pot",
+   "original": "phishing",
+   "confirmed": "PHISHING",
+   "sure": true,
+   "at": "2026-12-23"
+  },
+  {
+   "sha256": "7ad537710b33107c2de3fb861a47894a75e8a3a2d809d3176dbfca0ef720a2af",
+   "source": "phishing-pot",
+   "original": "phishing",
+   "confirmed": "PHISHING",
+   "sure": true,
+   "at": "2026-12-23"
+  },
+  {
+   "sha256": "3e301993cd0d15598eedfed8cdf8e51f96f73f28463f576813ebc50a3376476e",
+   "source": "phishplens-legitimate",
+   "original": "legitimate",
+   "confirmed": "PHISHING",
+   "sure": true,
+   "at": "2026-12-23"
+  },
+  {
+   "sha256": "02a6b5aeddf58ab37c404554da8f5769e9ea81749071c657e42887b47186e553",
+   "source": "phishplens-phishing",
+   "original": "phishing",
+   "confirmed": "PHISHING",
+   "sure": true,
+   "at": "2026-12-23"
+  },
+  {
+   "sha256": "075564615b0c565cfcf74dcec8d8def06491d8da67db08b1a0c136057aa66d18",
+   "source": "nazario-2025",
+   "original": "phishing",
+   "confirmed": "PHISHING",
+   "sure": true,
+   "at": "2026-12-23"
+  },
+  {
+   "sha256": "f91cb7dde26e82b28228e52b35162225725d536508232b4f0012305921d221a8",
+   "source": "phishing-pot",
+   "original": "phishing",
+   "confirmed": "PHISHING",
+   "sure": true,
+   "at": "2026-12-23"
+  },
+  {
+   "sha256": "0228b3850593936ba39324d0b5543b0edafe3b1590e1306260a42b8fa7de2b27",
+   "source": "nazario-2025",
+   "original": "phishing",
+   "confirmed": "PHISHING",
+   "sure": true,
+   "at": "2026-12-23"
+  },
+  {
+   "sha256": "a97488f935d9b026e33b87cd1e9f189d2b20338ff0801649e2bb05c642696c78",
+   "source": "phishing-pot",
+   "original": "phishing",
+   "confirmed": "SPAM_NON_PHISHING",
+   "sure": true,
+   "at": "2026-12-23"
+  },
+  {
+   "sha256": "71ba4da49b214da57c382ef8e518c9a73adeabe19f7d23f5cce61f70df476440",
+   "source": "phishing-pot",
+   "original": "phishing",
+   "confirmed": "SPAM_NON_PHISHING",
+   "sure": true,
+   "at": "2026-12-23"
+  },
+  {
+   "sha256": "6876d9203149d8f53889273280adc6f7b44ff7ac3011e2b41b22da3356f5fa07",
+   "source": "phishing-pot",
+   "original": "phishing",
+   "confirmed": "OTHER_FRAUD",
+   "sure": true,
+   "at": "2026-12-23"
+  },
+  {
+   "sha256": "0f09b2ee6fafb5192725350a368247a92b8a0fd505857f236e1968b0f7c0c228",
+   "source": "phishplens-legitimate",
+   "original": "legitimate",
+   "confirmed": "PHISHING",
+   "sure": true,
+   "at": "2026-12-23"
+  },
+  {
+   "sha256": "1891b6a8fb43b772cace0c1e82d50a3af12ddc0ff3c0ab16d220b10117c84e8e",
+   "source": "phishplens-phishing",
+   "original": "phishing",
+   "confirmed": "PHISHING",
+   "sure": true,
+   "at": "2026-12-23"
+  },
+  {
+   "sha256": "0932feb22a9fbeae0fa41721ca09f0848193a2eb2393664d8648af4e4322f665",
+   "source": "nazario-2025",
+   "original": "phishing",
+   "confirmed": "PHISHING",
+   "sure": true,
+   "at": "2026-12-23"
+  },
+  {
+   "sha256": "82d6f6a17dbcb45f2764cbd955d2b171e2cee43d87e919705232eab3360f6ce8",
+   "source": "phishing-pot",
+   "original": "phishing",
+   "confirmed": "PHISHING",
+   "sure": true,
+   "at": "2026-12-23"
+  },
+  {
+   "sha256": "f2466e9d73afac97306fdc86a837952d7bfe38319d1223197c1f97dd846d2ca2",
+   "source": "phishing-pot",
+   "original": "phishing",
+   "confirmed": "SPAM_NON_PHISHING",
+   "sure": true,
+   "at": "2026-12-23"
+  },
+  {
+   "sha256": "656e07cc2de5bb493edbae93be59bfa44352c296d3c625959e108e365b4fd2cb",
+   "source": "phishing-pot",
+   "original": "phishing",
+   "confirmed": "PHISHING",
+   "sure": true,
+   "at": "2026-12-23"
+  },
+  {
+   "sha256": "e9e4a108f66c32b8cbe2b085f9813c6db9f82b6b6f1f815009bbe36d11d042ba",
+   "source": "phishing-pot",
+   "original": "phishing",
+   "confirmed": "PHISHING",
+   "sure": true,
+   "at": "2026-12-23"
+  },
+  {
+   "sha256": "42f6bde4397d39a0caefbd73b2e43092dc6d906d098dddf611f8d0f27235f186",
+   "source": "phishplens-legitimate",
+   "original": "legitimate",
+   "confirmed": "UNCERTAIN",
+   "sure": true,
+   "at": "2026-12-23"
+  },
+  {
+   "sha256": "2dbf3472cb7a7519bd4b75007635d2dc36b151e1970409bed980e97d5e463aba",
+   "source": "phishing-pot",
+   "original": "phishing",
+   "confirmed": "PHISHING",
+   "sure": true,
+   "at": "2026-12-23"
+  },
+  {
+   "sha256": "816fe4ae4fef85c680a695cfa1ec89c944e6378f38da83694a8504097a4f67da",
+   "source": "phishing-pot",
+   "original": "phishing",
+   "confirmed": "SPAM_NON_PHISHING",
+   "sure": true,
+   "at": "2026-12-23"
+  },
+  {
+   "sha256": "41483214889445c0fa6edb11e2542d29aa6d386f326e8a84ae58cc59500abd87",
+   "source": "phishplens-legitimate",
+   "original": "legitimate",
+   "confirmed": "PHISHING",
+   "sure": true,
+   "at": "2026-12-23"
+  },
+  {
+   "sha256": "0a0ac71ef318795179bf54a067195e7e32eeb251581ac25747f795aea9efa6d4",
+   "source": "nazario-2025",
+   "original": "phishing",
+   "confirmed": "PHISHING",
+   "sure": true,
+   "at": "2026-12-23"
+  },
+  {
+   "sha256": "03524984142f5112f2ed8c8e9bb168c7ff7b84de84e6c92370ff8a59d4dbf482",
+   "source": "phishplens-legitimate",
+   "original": "legitimate",
+   "confirmed": "UNCERTAIN",
+   "sure": true,
+   "at": "2026-12-23"
+  },
+  {
+   "sha256": "fd5a9cdb6aded9cf0e34dcfaf0c3fcfa31309c3c939a153c0cffa497de81199c",
+   "source": "phishing-pot",
+   "original": "phishing",
+   "confirmed": "SPAM_NON_PHISHING",
+   "sure": true,
+   "at": "2026-12-23"
+  },
+  {
+   "sha256": "0462cff77dd18ebcf7818bb730b05fcab0aaf0f9ac243019709e6ddba2cdf553",
+   "source": "nazario-2025",
+   "original": "phishing",
+   "confirmed": "PHISHING",
+   "sure": true,
+   "at": "2026-12-23"
+  },
+  {
+   "sha256": "04bf77f1462a1bd47b985a964a0a33c04db7efcb8a7c54d34d5ee4f8d6ab2c49",
+   "source": "phishplens-legitimate",
+   "original": "legitimate",
+   "confirmed": "UNCERTAIN",
+   "sure": true,
+   "at": "2026-12-23"
+  },
+  {
+   "sha256": "d120d23d4e2267b52a982c6579561e46f13345075afea78bd839ddfdb95820db",
+   "source": "phishing-pot",
+   "original": "phishing",
+   "confirmed": "PHISHING",
+   "sure": true,
+   "at": "2026-12-23"
+  },
+  {
+   "sha256": "2552a1491d5eb4fb6424b38e10491ad4153d1be272ce6cbb8161f99be03ae030",
+   "source": "phishplens-legitimate",
+   "original": "legitimate",
+   "confirmed": "UNCERTAIN",
+   "sure": true,
+   "at": "2026-12-23"
+  },
+  {
+   "sha256": "0b645d1632d04e7b936d45214d772f4d5426761307e43da71894ab53f795dece",
+   "source": "phishplens-legitimate",
+   "original": "legitimate",
+   "confirmed": "PHISHING",
+   "sure": true,
+   "at": "2026-12-23"
+  },
+  {
+   "sha256": "098b590f7c4500f806fa8aee6cdba59be5e805163d2051500ac05525acc11367",
+   "source": "phishing-pot",
+   "original": "phishing",
+   "confirmed": "SPAM_NON_PHISHING",
+   "sure": true,
+   "at": "2026-12-23"
+  },
+  {
+   "sha256": "947a9b2ce3d7fbc4f7fe795745d254c980ca2cc4e53a3231b660aa763db23e07",
+   "source": "phishing-pot",
+   "original": "phishing",
+   "confirmed": "PHISHING",
+   "sure": true,
+   "at": "2026-12-23"
+  },
+  {
+   "sha256": "06b0365c56b96d038425c8008396d89a36b0c6a9fdb3da5e8f2f8356fc00fe2b",
+   "source": "phishplens-phishing",
+   "original": "phishing",
+   "confirmed": "PHISHING",
+   "sure": true,
+   "at": "2026-12-23"
+  },
+  {
+   "sha256": "2f981da6df8b71178cfe8c0627c15e4d4b4b40cd162a87a4897aed36491d3dc9",
+   "source": "phishplens-phishing",
+   "original": "phishing",
+   "confirmed": "PHISHING",
+   "sure": true,
+   "at": "2026-12-23"
+  }
+ ]
+}

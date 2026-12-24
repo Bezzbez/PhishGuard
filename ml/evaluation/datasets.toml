@@ -1,0 +1,196 @@
+# Public email collections used for evaluation. Files go to ml/data/, which git ignores.
+# See ml/DATASETS.md for origin and license. sha256 is recorded on the first download.
+
+[[dataset]]
+name = "nazario-2022"
+label = "phishing"
+split = "dev"
+format = "mbox"
+url = "https://monkey.org/~jose/phishing/phishing-2022"
+sha256 = "a6291e2cb990204766fce425423949b403cce4ae6a660fc8d08812e40a063fa7"
+
+[[dataset]]
+name = "nazario-2023"
+label = "phishing"
+split = "dev"
+format = "mbox"
+url = "https://monkey.org/~jose/phishing/phishing-2023"
+sha256 = "5007f1c1dc91b15e93e988afa3a1cf402e15c88f765d3057be8bfec50dae1fe8"
+
+[[dataset]]
+name = "spamassassin-easy-ham-2"
+label = "legitimate"
+split = "dev"
+format = "tar"
+url = "https://spamassassin.apache.org/old/publiccorpus/20030228_easy_ham_2.tar.bz2"
+sha256 = "b4bd3dc5ae5b40f38e99a0e41ad7d16b428b56e818e3a6ffa07330d62004dd38"
+
+[[dataset]]
+name = "spamassassin-hard-ham"
+label = "legitimate"
+split = "dev"
+format = "tar"
+url = "https://spamassassin.apache.org/old/publiccorpus/20030228_hard_ham.tar.bz2"
+sha256 = "ce2ce67880643dbde65ea7f85bffbfe4417349c4bd80b6b0de56262ae6b0a9c9"
+
+[[dataset]]
+name = "nazario-2024"
+label = "phishing"
+split = "holdout"
+format = "mbox"
+url = "https://monkey.org/~jose/phishing/phishing-2024"
+sha256 = "60afa40a2757170093a2bde31ec9cda4e54d33992203ce04bfbbc86d2e5e5b99"
+
+[[dataset]]
+name = "nazario-2025"
+label = "phishing"
+split = "holdout"
+format = "mbox"
+url = "https://monkey.org/~jose/phishing/phishing-2025"
+sha256 = "f1fa7e0fe35c9a16f36d9aa20ade7e1d3908d1d0c1d917b8c53c8aa799ec1c8f"
+
+[[dataset]]
+name = "spamassassin-easy-ham"
+label = "legitimate"
+split = "holdout"
+format = "tar"
+url = "https://spamassassin.apache.org/old/publiccorpus/20030228_easy_ham.tar.bz2"
+sha256 = "2b7b65904bcfcc31d2b5f51946f2d261370b257402cbbd62930b46ab83367438"
+
+# --- Slice 3: training only. The rules were never tuned on these. ---
+
+[[dataset]]
+name = "nazario-2015"
+label = "phishing"
+split = "train"
+format = "mbox"
+url = "https://monkey.org/~jose/phishing/phishing-2015"
+sha256 = "7523e62a5e6e4ee8134ab8b1a628e423097a7779e1003b28422864aa34f1c319"
+
+[[dataset]]
+name = "nazario-2016"
+label = "phishing"
+split = "train"
+format = "mbox"
+url = "https://monkey.org/~jose/phishing/phishing-2016"
+sha256 = "42393e4d686193bfb879d1608c23fd4d3b698ccd4d73f0e1d2276ba709718483"
+
+[[dataset]]
+name = "nazario-2017"
+label = "phishing"
+split = "train"
+format = "mbox"
+url = "https://monkey.org/~jose/phishing/phishing-2017"
+sha256 = "110fba876b38b44035bf065788952674bc68a7b6879c345a515a9ac844b1d704"
+
+[[dataset]]
+name = "nazario-2018"
+label = "phishing"
+split = "train"
+format = "mbox"
+url = "https://monkey.org/~jose/phishing/phishing-2018"
+sha256 = "83f49cf2a76c7b29b205d22d8778e46848e36af0f15ee1df126a543696acd48d"
+
+[[dataset]]
+name = "nazario-2019"
+label = "phishing"
+split = "train"
+format = "mbox"
+url = "https://monkey.org/~jose/phishing/phishing-2019"
+sha256 = "cab39d6fcb38cf80cdaabb3e6ffd1222777e2fcaac7e8480321b7f729c2e3c0e"
+
+[[dataset]]
+name = "nazario-2020"
+label = "phishing"
+split = "train"
+format = "mbox"
+url = "https://monkey.org/~jose/phishing/phishing-2020"
+sha256 = "99e20bf25f5e8556d37103f2c8140cd75181a62d3df91df8acf9d9aece9f08bb"
+
+[[dataset]]
+name = "nazario-2021"
+label = "phishing"
+split = "train"
+format = "mbox"
+url = "https://monkey.org/~jose/phishing/phishing-2021"
+sha256 = "636707cff42245d1482e4ae8a2c03369717a5e06bf9d1a0f4ec5dcd846661cee"
+
+[[dataset]]
+name = "enron-inbox"
+label = "legitimate"
+split = "train"
+format = "enron"
+url = "https://www.cs.cmu.edu/~enron/enron_mail_20150507.tar.gz"
+sample = 3500
+sha256 = "a8ef2fe36e8631e167ae52bff0c629ff90a29ff3a25b881d29fd9d14a778cc9f"
+
+# --- Slice 3: sources the model never sees. Measure only. ---
+
+[[dataset]]
+name = "phishing-pot"
+label = "phishing"
+split = "unseen"
+format = "github"
+url = "https://github.com/rf-peixoto/phishing_pot/tree/9bd4695f987b79e67d72c3b274aa91458b041b52"
+sample = 1500
+sha256 = "b4253f25fa8bd33ae2dfa803150b893a32991fc96f7b1a0802658988fa7b0646"
+
+[[dataset]]
+name = "phishplens-phishing"
+label = "phishing"
+split = "unseen"
+format = "plens"
+url = "https://zenodo.org/api/records/23579138/files/PhishPLENS.zip/content"
+sha256 = "0074fea6e653a280ba826e4a1b635687b96ec3bfd0d9294fe60e20a0d6e9f83e"
+
+[[dataset]]
+name = "phishplens-legitimate"
+label = "legitimate"
+split = "unseen"
+format = "plens"
+url = "https://zenodo.org/api/records/23579138/files/PhishPLENS.zip/content"
+sha256 = "0074fea6e653a280ba826e4a1b635687b96ec3bfd0d9294fe60e20a0d6e9f83e"
+
+[[dataset]]
+name = "apache-lists"
+label = "legitimate"
+split = "unseen"
+format = "apache"
+url = "https://lists.apache.org/api/mbox.lua"
+sha256 = "d3ea035c0d3ccf2841cb510b6e4d1d91123ad30b1cfdfaf1220634e5b2a1614c"
+
+# --- Final test of the second model. Fetched after its design was fixed, and not read before. ---
+
+[[dataset]]
+name = "phishing-pot-2"
+label = "phishing"
+split = "final"
+format = "github"
+url = "https://github.com/rf-peixoto/phishing_pot/tree/9bd4695f987b79e67d72c3b274aa91458b041b52"
+sample = 1500
+skip = 1500
+sha256 = "580e6ff465235cd2a4e6a8b9e7ebb0a8a095b31f17fef19032b2348e07c422c8"
+
+[[dataset]]
+name = "sicurre-phishing"
+label = "phishing"
+split = "final"
+format = "sicurre"
+url = "https://huggingface.co/datasets/Mikolinton/sicurre-french-emails/resolve/ba0bc67fc496e6c2f20f6c54027c2a8b4ace2c3e/data/sicurre_synthetic_fr.csv"
+sha256 = "137b51e4ab55cd878090ade62ec44ba7aff9a6afccc095563029fcfa07cd7876"
+
+[[dataset]]
+name = "sicurre-legitimate"
+label = "legitimate"
+split = "final"
+format = "sicurre"
+url = "https://huggingface.co/datasets/Mikolinton/sicurre-french-emails/resolve/ba0bc67fc496e6c2f20f6c54027c2a8b4ace2c3e/data/sicurre_synthetic_fr.csv"
+sha256 = "137b51e4ab55cd878090ade62ec44ba7aff9a6afccc095563029fcfa07cd7876"
+
+[[dataset]]
+name = "python-lists"
+label = "legitimate"
+split = "final"
+format = "mailman"
+url = "https://mail.python.org/archives/list"
+sha256 = "03a94fef1f30f8107fce1f8692ff4212154c37025b21f4989e8053e20ab68772"

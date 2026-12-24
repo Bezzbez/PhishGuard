@@ -1,0 +1,18 @@
+# Only what the images need. Secrets, emails and local builds stay out.
+*
+!backend/app
+!backend/migrations
+!backend/alembic.ini
+!backend/pyproject.toml
+!backend/uv.lock
+!frontend
+!samples
+!deploy/Caddyfile
+frontend/node_modules
+frontend/dist
+frontend/e2e
+frontend/test-results
+frontend/playwright-report
+**/*.tsbuildinfo
+**/__pycache__
+**/.env*

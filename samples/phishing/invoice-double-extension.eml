@@ -1,0 +1,25 @@
+Received: from mail.supplier-invoices.test (mail.supplier-invoices.test [192.0.2.10]) by mx.example.com; Tue, 08 Dec 2026 09:15:04 +0000
+Date: Tue, 08 Dec 2026 09:15:00 +0000
+Message-ID: <p4@supplier-invoices.test>
+MIME-Version: 1.0
+From: Accounts <accounts@supplier-invoices.test>
+To: Sam Lee <sam@example.com>
+Subject: Overdue invoice and updated bank details
+Content-Type: multipart/mixed; boundary="b1"
+
+--b1
+Content-Type: text/plain; charset=utf-8
+
+Hello Sam,
+
+Please note that our bank details have changed. Send the payment for the attached
+invoice to the new account as soon as possible.
+
+Accounts team
+--b1
+Content-Type: application/pdf; name="invoice_4471.pdf.exe"
+Content-Disposition: attachment; filename="invoice_4471.pdf.exe"
+Content-Transfer-Encoding: base64
+
+VGhpcyBpcyBub3QgYSByZWFsIHByb2dyYW0uIEl0IGlzIGEgUGhpc2hHdWFyZCB0ZXN0IGZpbGUu
+--b1--

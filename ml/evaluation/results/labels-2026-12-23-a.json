@@ -1,0 +1,165 @@
+{
+  "batch": "2026-12-23-a",
+  "rules_config": "2026.12.23-1",
+  "labels_confirmed": {
+    "count": 31,
+    "of": 51,
+    "rate": 0.608,
+    "interval": [
+      0.461,
+      0.742
+    ]
+  },
+  "sources": {
+    "nazario-2025": {
+      "confirmed": {
+        "count": 10,
+        "of": 10,
+        "rate": 1.0,
+        "interval": [
+          0.692,
+          1.0
+        ]
+      },
+      "labels": {
+        "PHISHING": 10
+      }
+    },
+    "phishing-pot": {
+      "confirmed": {
+        "count": 14,
+        "of": 22,
+        "rate": 0.636,
+        "interval": [
+          0.407,
+          0.828
+        ]
+      },
+      "labels": {
+        "PHISHING": 14,
+        "LEGITIMATE": 1,
+        "SPAM_NON_PHISHING": 6,
+        "OTHER_FRAUD": 1
+      }
+    },
+    "phishplens-legitimate": {
+      "confirmed": {
+        "count": 1,
+        "of": 13,
+        "rate": 0.077,
+        "interval": [
+          0.002,
+          0.36
+        ]
+      },
+      "labels": {
+        "LEGITIMATE": 1,
+        "PHISHING": 6,
+        "UNCERTAIN": 6
+      }
+    },
+    "phishplens-phishing": {
+      "confirmed": {
+        "count": 6,
+        "of": 6,
+        "rate": 1.0,
+        "interval": [
+          0.541,
+          1.0
+        ]
+      },
+      "labels": {
+        "PHISHING": 6
+      }
+    }
+  },
+  "rules_flagged": {
+    "original": {
+      "phishing": {
+        "count": 11,
+        "of": 38,
+        "rate": 0.289,
+        "interval": [
+          0.154,
+          0.459
+        ]
+      },
+      "legitimate": {
+        "count": 0,
+        "of": 13,
+        "rate": 0.0,
+        "interval": [
+          0.0,
+          0.247
+        ]
+      }
+    },
+    "reviewer": {
+      "LEGITIMATE": {
+        "count": 0,
+        "of": 2,
+        "rate": 0.0,
+        "interval": [
+          0.0,
+          0.842
+        ]
+      },
+      "OTHER_FRAUD": {
+        "count": 0,
+        "of": 1,
+        "rate": 0.0,
+        "interval": [
+          0.0,
+          0.975
+        ]
+      },
+      "PHISHING": {
+        "count": 11,
+        "of": 36,
+        "rate": 0.306,
+        "interval": [
+          0.163,
+          0.481
+        ]
+      },
+      "SPAM_NON_PHISHING": {
+        "count": 0,
+        "of": 6,
+        "rate": 0.0,
+        "interval": [
+          0.0,
+          0.459
+        ]
+      },
+      "UNCERTAIN": {
+        "count": 0,
+        "of": 6,
+        "rate": 0.0,
+        "interval": [
+          0.0,
+          0.459
+        ]
+      }
+    },
+    "both_agree": {
+      "PHISHING": {
+        "count": 11,
+        "of": 30,
+        "rate": 0.367,
+        "interval": [
+          0.199,
+          0.561
+        ]
+      },
+      "LEGITIMATE": {
+        "count": 0,
+        "of": 1,
+        "rate": 0.0,
+        "interval": [
+          0.0,
+          0.975
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,203 @@
+{
+  "rules_config": "2026.12.23-2",
+  "source": "https://github.com/rf-peixoto/phishing_pot/tree/78fc6276213ebf1518f1320f01f156a654bff152",
+  "files": 1318,
+  "exact_copies_removed": 1,
+  "not_readable": 0,
+  "labels": "As published. A person confirmed 14 of 22 other emails of this source.",
+  "all": {
+    "flagged": {
+      "count": 142,
+      "of": 1317,
+      "rate": 0.108,
+      "interval": [
+        0.092,
+        0.126
+      ]
+    },
+    "medium_or_higher": {
+      "count": 300,
+      "of": 1317,
+      "rate": 0.228,
+      "interval": [
+        0.205,
+        0.251
+      ]
+    }
+  },
+  "one_per_template": {
+    "flagged": {
+      "count": 90,
+      "of": 533,
+      "rate": 0.169,
+      "interval": [
+        0.138,
+        0.203
+      ]
+    },
+    "medium_or_higher": {
+      "count": 146,
+      "of": 533,
+      "rate": 0.274,
+      "interval": [
+        0.236,
+        0.314
+      ]
+    }
+  },
+  "largest_templates": [
+    44,
+    38,
+    36,
+    35,
+    34
+  ],
+  "by_language": {
+    "en": {
+      "flagged": {
+        "count": 127,
+        "of": 854,
+        "rate": 0.149,
+        "interval": [
+          0.126,
+          0.174
+        ]
+      },
+      "medium_or_higher": {
+        "count": 169,
+        "of": 854,
+        "rate": 0.198,
+        "interval": [
+          0.172,
+          0.226
+        ]
+      }
+    },
+    "fr": {
+      "flagged": {
+        "count": 5,
+        "of": 62,
+        "rate": 0.081,
+        "interval": [
+          0.027,
+          0.178
+        ]
+      },
+      "medium_or_higher": {
+        "count": 11,
+        "of": 62,
+        "rate": 0.177,
+        "interval": [
+          0.092,
+          0.295
+        ]
+      }
+    },
+    "other": {
+      "flagged": {
+        "count": 10,
+        "of": 371,
+        "rate": 0.027,
+        "interval": [
+          0.013,
+          0.049
+        ]
+      },
+      "medium_or_higher": {
+        "count": 105,
+        "of": 371,
+        "rate": 0.283,
+        "interval": [
+          0.238,
+          0.332
+        ]
+      }
+    },
+    "too short": {
+      "flagged": {
+        "count": 0,
+        "of": 30,
+        "rate": 0.0,
+        "interval": [
+          0.0,
+          0.116
+        ]
+      },
+      "medium_or_higher": {
+        "count": 15,
+        "of": 30,
+        "rate": 0.5,
+        "interval": [
+          0.313,
+          0.687
+        ]
+      }
+    }
+  },
+  "by_year": {
+    "2026": {
+      "flagged": {
+        "count": 142,
+        "of": 1317,
+        "rate": 0.108,
+        "interval": [
+          0.092,
+          0.126
+        ]
+      },
+      "medium_or_higher": {
+        "count": 300,
+        "of": 1317,
+        "rate": 0.228,
+        "interval": [
+          0.205,
+          0.251
+        ]
+      }
+    }
+  },
+  "classes": {
+    "CRITICAL": 8,
+    "HIGH": 134,
+    "INSUFFICIENT_EVIDENCE": 8,
+    "LOW": 1009,
+    "MEDIUM": 158
+  },
+  "rule_rates": {
+    "content_hidden_text": 0.6515,
+    "sender_return_path_mismatch": 0.1185,
+    "sender_reply_to_mismatch": 0.1025,
+    "url_free_hosting": 0.0668,
+    "url_brand_in_host": 0.063,
+    "sender_message_id_anomaly": 0.0569,
+    "content_prize": 0.0532,
+    "content_payment_problem": 0.0456,
+    "url_userinfo": 0.0448,
+    "content_urgent_credentials": 0.041,
+    "sender_from_invalid": 0.0395,
+    "sender_brand_display_name": 0.0273,
+    "content_credential_link": 0.0273,
+    "content_image_only": 0.0228,
+    "content_mixed_script": 0.0175,
+    "content_urgent_lure": 0.0121,
+    "url_recipient_in_link": 0.0114,
+    "url_text_mismatch": 0.0114,
+    "sender_reply_to_freemail": 0.0106,
+    "content_brand_claim": 0.0091,
+    "content_mailbox_problem": 0.0084,
+    "content_generic_greeting": 0.0084,
+    "content_wallet": 0.0053,
+    "url_open_redirect": 0.0046,
+    "sender_date_anomaly": 0.0023,
+    "content_document_lure": 0.0023,
+    "content_parcel": 0.0023,
+    "sender_lookalike_domain": 0.0023,
+    "sender_address_in_display_name": 0.0023,
+    "url_recipient_fragment": 0.0015,
+    "url_unusual_scheme": 0.0015,
+    "content_advance_fee": 0.0015,
+    "content_bec": 0.0008,
+    "content_callback": 0.0008,
+    "url_shortener": 0.0008
+  }
+}

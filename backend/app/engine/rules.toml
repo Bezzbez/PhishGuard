@@ -1,0 +1,474 @@
+# Rule weights, thresholds and word lists for the PhishGuard risk engine.
+# Change `version` with every edit: results store it so they can be explained later.
+version = "2026.12.23-3"
+
+[thresholds]
+medium = 20
+high = 45
+critical = 70
+
+[scoring]
+# Findings with the same root cause share a group. The strongest counts fully,
+# the others count for this fraction of their weight.
+group_residual = 0.2
+# CRITICAL needs findings of severity "high" from at least this many categories.
+critical_min_strong_categories = 2
+
+# A verified DKIM signature of the From domain answers these doubts about where the email comes
+# from, so they count for this fraction. It never affects links, files or wording, and not the
+# rules about imitation, because an attacker can sign with a domain of their own.
+verified_sender_factor = 0.5
+verified_sender_rules = [
+  "sender_reply_to_mismatch", "sender_return_path_mismatch", "sender_message_id_anomaly",
+  "sender_date_anomaly", "sender_received_anomaly", "auth_reported_dmarc_fail",
+  "auth_reported_spf_fail", "auth_reported_dkim_fail",
+]
+
+[category_caps]
+sender = 45
+authentication = 25
+urls = 50
+attachments = 55
+content = 50
+
+# severity is one of info, low, medium, high.
+[rules]
+sender_reply_to_mismatch = { weight = 5, severity = "low" }
+sender_reply_to_freemail = { weight = 14, severity = "medium" }
+sender_return_path_mismatch = { weight = 2, severity = "info" }
+sender_brand_display_name = { weight = 30, severity = "high" }
+sender_claims_recipient_org = { weight = 32, severity = "high" }
+sender_address_in_display_name = { weight = 18, severity = "medium" }
+sender_lookalike_domain = { weight = 35, severity = "high" }
+sender_from_invalid = { weight = 8, severity = "low" }
+sender_starter_address = { weight = 10, severity = "low" }
+sender_message_id_anomaly = { weight = 3, severity = "info" }
+sender_date_anomaly = { weight = 3, severity = "info" }
+sender_received_anomaly = { weight = 3, severity = "info" }
+
+auth_dkim_fail = { weight = 4, severity = "low" }
+auth_reported_dmarc_fail = { weight = 20, severity = "medium" }
+auth_reported_spf_fail = { weight = 8, severity = "low" }
+auth_reported_dkim_fail = { weight = 6, severity = "low" }
+
+url_text_mismatch = { weight = 22, severity = "medium" }
+url_ip_host = { weight = 25, severity = "high" }
+url_shortener = { weight = 10, severity = "low" }
+url_userinfo = { weight = 25, severity = "high" }
+url_mixed_script = { weight = 25, severity = "high" }
+url_punycode = { weight = 8, severity = "low" }
+url_lookalike_domain = { weight = 35, severity = "high" }
+url_brand_in_host = { weight = 26, severity = "high" }
+url_unusual_scheme = { weight = 22, severity = "medium" }
+url_heavy_encoding = { weight = 8, severity = "low" }
+url_recipient_fragment = { weight = 32, severity = "high" }
+url_recipient_in_link = { weight = 6, severity = "low" }
+url_free_hosting = { weight = 18, severity = "medium" }
+url_site_internals = { weight = 18, severity = "medium" }
+url_open_redirect = { weight = 4, severity = "low" }
+
+attachment_double_extension = { weight = 40, severity = "high" }
+attachment_type_mismatch = { weight = 20, severity = "medium" }
+attachment_rtl_override = { weight = 45, severity = "high" }
+attachment_executable = { weight = 45, severity = "high" }
+attachment_disk_image = { weight = 35, severity = "high" }
+attachment_macro_office = { weight = 22, severity = "medium" }
+attachment_html = { weight = 25, severity = "medium" }
+attachment_archive = { weight = 5, severity = "low" }
+
+content_urgent_credentials = { weight = 31, severity = "high" }
+content_credential_link = { weight = 12, severity = "medium" }
+content_document_lure = { weight = 12, severity = "medium" }
+content_document_web_page = { weight = 14, severity = "medium" }
+content_urgent_lure = { weight = 14, severity = "medium" }
+content_complaint = { weight = 16, severity = "medium" }
+content_payment_problem = { weight = 16, severity = "medium" }
+content_mailbox_problem = { weight = 16, severity = "medium" }
+content_parcel = { weight = 16, severity = "medium" }
+content_wallet = { weight = 18, severity = "medium" }
+content_prize = { weight = 10, severity = "low" }
+content_advance_fee = { weight = 34, severity = "medium" }
+content_extortion = { weight = 46, severity = "high" }
+content_mixed_script = { weight = 25, severity = "high" }
+content_payment_change = { weight = 35, severity = "high" }
+content_brand_claim = { weight = 25, severity = "high" }
+content_generic_greeting = { weight = 4, severity = "low" }
+content_hidden_text = { weight = 5, severity = "low" }
+content_form = { weight = 15, severity = "medium" }
+content_password_form = { weight = 35, severity = "high" }
+content_image_only = { weight = 10, severity = "low" }
+content_callback = { weight = 46, severity = "high" }
+content_bec = { weight = 48, severity = "high" }
+
+[lists]
+freemail = [
+  "gmail.com", "googlemail.com", "outlook.com", "hotmail.com", "live.com", "msn.com",
+  "yahoo.com", "ymail.com", "aol.com", "icloud.com", "me.com", "mail.com", "gmx.com",
+  "gmx.net", "gmx.de", "proton.me", "protonmail.com", "yandex.com", "yandex.ru", "mail.ru",
+  "zoho.com", "web.de", "tutanota.com", "freemail.test",
+]
+shorteners = [
+  "bit.ly", "bitly.com", "tinyurl.com", "t.co", "goo.gl", "ow.ly", "is.gd", "v.gd", "buff.ly",
+  "rebrand.ly", "cutt.ly", "shorturl.at", "rb.gy", "t.ly", "tiny.cc", "s.id", "qrco.de",
+  "lnkd.in", "bl.ink", "soo.gd", "shorten.test",
+]
+
+# Services where anyone can publish a page under the provider's name. An entry matches the
+# host itself and everything below it.
+free_hosting = [
+  "r2.dev", "workers.dev", "pages.dev", "ipfs.io", "dweb.link", "cloudflare-ipfs.com",
+  "web.app", "firebaseapp.com", "page.link", "firebasestorage.googleapis.com",
+  "storage.googleapis.com", "translate.goog", "weebly.com", "wixsite.com", "blogspot.com",
+  "github.io", "netlify.app", "vercel.app", "glitch.me", "herokuapp.com", "repl.co",
+  "webflow.io", "square.site", "000webhostapp.com", "surge.sh", "blob.core.windows.net",
+  "web.core.windows.net", "azurewebsites.net", "s3.amazonaws.com", "sites.google.com",
+  "docs.google.com", "forms.gle", "typeform.com", "jotform.com", "notion.site", "ngrok.io",
+  "backblazeb2.com", "selcdn.ru", "easywp.com", "hosting.test",
+]
+
+# `names` are phrases that claim the brand. Leave out a bare name that is also an ordinary
+# word or surname (Chase, Apple). `label` is compared with domain names. `domains` are the
+# registered domains the brand really uses.
+[[brands]]
+name = "PayPal"
+names = ["paypal"]
+label = "paypal"
+domains = ["paypal.com", "paypal-communication.com", "paypalobjects.com", "paypal.me"]
+
+[[brands]]
+name = "Microsoft"
+names = ["microsoft", "office 365", "office365", "microsoft 365", "outlook web", "onedrive", "sharepoint"]
+label = "microsoft"
+domains = ["microsoft.com", "office.com", "office365.com", "microsoftonline.com", "live.com", "outlook.com", "sharepoint.com", "onmicrosoft.com", "windows.com", "azure.com", "microsoft365.com", "msn.com", "hotmail.com", "microsoftstore.com", "aka.ms", "office.net", "skype.com", "linkedin.com", "github.com"]
+
+[[brands]]
+name = "Google"
+names = ["google", "gmail"]
+label = "google"
+domains = ["google.com", "gmail.com", "googlemail.com", "youtube.com", "googleapis.com", "googleusercontent.com", "gstatic.com", "goo.gl", "withgoogle.com", "googlegroups.com", "google-analytics.com", "googletagmanager.com"]
+
+[[brands]]
+name = "Apple"
+names = ["apple id", "apple support", "icloud", "itunes", "app store"]
+label = "apple"
+domains = ["apple.com", "icloud.com", "me.com", "itunes.com", "cdn-apple.com", "mzstatic.com"]
+
+[[brands]]
+name = "Amazon"
+names = ["amazon", "amazon prime"]
+label = "amazon"
+domains = ["amazon.com", "amazonaws.com", "amazonses.com", "amazon.co.uk", "amazon.co.jp", "media-amazon.com", "ssl-images-amazon.com", "amazon.jobs", "aws.amazon"]
+
+[[brands]]
+name = "Netflix"
+names = ["netflix"]
+label = "netflix"
+domains = ["netflix.com", "nflxext.com", "nflximg.net"]
+
+[[brands]]
+name = "Facebook"
+names = ["facebook", "meta business"]
+label = "facebook"
+domains = ["facebook.com", "facebookmail.com", "fb.com", "meta.com", "fbcdn.net", "fb.me"]
+
+[[brands]]
+name = "Instagram"
+names = ["instagram"]
+label = "instagram"
+domains = ["instagram.com", "facebookmail.com", "cdninstagram.com"]
+
+[[brands]]
+name = "LinkedIn"
+names = ["linkedin"]
+label = "linkedin"
+domains = ["linkedin.com", "licdn.com", "lnkd.in"]
+
+[[brands]]
+name = "DocuSign"
+names = ["docusign"]
+label = "docusign"
+domains = ["docusign.com", "docusign.net"]
+
+[[brands]]
+name = "Dropbox"
+names = ["dropbox"]
+label = "dropbox"
+domains = ["dropbox.com", "dropboxmail.com", "dropboxusercontent.com"]
+
+[[brands]]
+name = "Adobe"
+names = ["adobe"]
+label = "adobe"
+domains = ["adobe.com", "adobesign.com", "echosign.com"]
+
+[[brands]]
+name = "DHL"
+names = ["dhl", "dhl express"]
+label = "dhl"
+domains = ["dhl.com", "dhl.de"]
+
+[[brands]]
+name = "FedEx"
+names = ["fedex"]
+label = "fedex"
+domains = ["fedex.com"]
+
+[[brands]]
+name = "eBay"
+names = ["ebay"]
+label = "ebay"
+domains = ["ebay.com", "ebaystatic.com", "ebay.co.uk"]
+
+[[brands]]
+name = "Chase"
+names = ["chase bank", "chase online", "jpmorgan"]
+label = "chase"
+domains = ["chase.com", "jpmorgan.com", "jpmorganchase.com"]
+
+[[brands]]
+name = "Wells Fargo"
+names = ["wells fargo", "wellsfargo"]
+label = "wellsfargo"
+domains = ["wellsfargo.com"]
+
+[[brands]]
+name = "Bank of America"
+names = ["bank of america", "bankofamerica"]
+label = "bankofamerica"
+domains = ["bankofamerica.com", "bofa.com"]
+
+[[brands]]
+name = "HSBC"
+names = ["hsbc"]
+label = "hsbc"
+domains = ["hsbc.com", "hsbc.co.uk"]
+
+[[brands]]
+name = "American Express"
+names = ["american express", "amex"]
+label = "americanexpress"
+domains = ["americanexpress.com", "aexp.com"]
+
+[[brands]]
+name = "Coinbase"
+names = ["coinbase"]
+label = "coinbase"
+domains = ["coinbase.com"]
+
+[[brands]]
+name = "WhatsApp"
+names = ["whatsapp"]
+label = "whatsapp"
+domains = ["whatsapp.com", "whatsapp.net", "wa.me"]
+
+[[brands]]
+name = "USAA"
+names = ["usaa"]
+label = "usaa"
+domains = ["usaa.com"]
+
+[[brands]]
+name = "Charles Schwab"
+names = ["charles schwab", "schwab"]
+label = "schwab"
+domains = ["schwab.com"]
+
+[[brands]]
+name = "Citibank"
+names = ["citibank", "citi bank"]
+label = "citibank"
+domains = ["citi.com", "citibank.com"]
+
+[[brands]]
+name = "Capital One"
+names = ["capital one"]
+label = "capitalone"
+domains = ["capitalone.com"]
+
+[[brands]]
+name = "UPS"
+names = ["united parcel service"]
+label = "ups"
+domains = ["ups.com"]
+
+[[brands]]
+name = "USPS"
+names = ["usps"]
+label = "usps"
+domains = ["usps.com"]
+
+[[brands]]
+name = "MetaMask"
+names = ["metamask"]
+label = "metamask"
+domains = ["metamask.io"]
+
+[[brands]]
+name = "Intuit"
+names = ["intuit", "quickbooks", "turbotax"]
+label = "quickbooks"
+domains = ["intuit.com", "quickbooks.com", "turbotax.com"]
+
+[[brands]]
+name = "Trust Wallet"
+names = ["trust wallet", "trustwallet"]
+label = "trustwallet"
+domains = ["trustwallet.com"]
+
+[[brands]]
+name = "Best Buy"
+names = ["geek squad", "best buy", "bestbuy"]
+label = "geeksquad"
+domains = ["bestbuy.com", "geeksquad.com"]
+
+# French services. A label that is an ordinary word would match too many hosts, so Orange, Free,
+# CAF and Booking.com have a longer one.
+[[brands]]
+name = "La Banque Postale"
+names = ["la banque postale", "banque postale", "labanquepostale"]
+label = "labanquepostale"
+domains = ["labanquepostale.fr", "labanquepostale.com"]
+
+[[brands]]
+name = "Crédit Agricole"
+names = ["crédit agricole", "credit agricole"]
+label = "creditagricole"
+domains = ["credit-agricole.fr", "credit-agricole.com", "ca-paris.fr"]
+
+[[brands]]
+name = "BNP Paribas"
+names = ["bnp paribas", "bnpparibas"]
+label = "bnpparibas"
+domains = ["bnpparibas.com", "bnpparibas.net", "bnpparibas"]
+
+[[brands]]
+name = "Société Générale"
+names = ["société générale", "societe generale"]
+label = "societegenerale"
+domains = ["societegenerale.fr", "societegenerale.com", "socgen.com"]
+
+[[brands]]
+name = "Crédit Mutuel"
+names = ["crédit mutuel", "credit mutuel"]
+label = "creditmutuel"
+domains = ["creditmutuel.fr", "creditmutuel.com"]
+
+[[brands]]
+name = "BoursoBank"
+names = ["boursobank", "boursorama"]
+label = "boursorama"
+domains = ["boursobank.com", "boursorama.com", "boursorama.fr", "boursorama-banque.com"]
+
+[[brands]]
+name = "La Poste"
+names = ["la poste", "colissimo"]
+label = "laposte"
+domains = ["laposte.fr", "laposte.net", "laposte.info", "colissimo.fr"]
+
+[[brands]]
+name = "Chronopost"
+names = ["chronopost"]
+label = "chronopost"
+domains = ["chronopost.fr", "chronopost.com"]
+
+[[brands]]
+name = "Mondial Relay"
+names = ["mondial relay"]
+label = "mondialrelay"
+domains = ["mondialrelay.fr", "mondialrelay.com"]
+
+[[brands]]
+name = "Assurance Maladie"
+names = ["ameli", "assurance maladie", "carte vitale"]
+label = "ameli"
+domains = ["ameli.fr", "assurance-maladie.fr"]
+
+[[brands]]
+name = "French public services"
+names = ["impots gouv", "impôts gouv", "direction générale des finances publiques", "direction generale des finances publiques", "antai", "franceconnect"]
+label = "impots"
+domains = ["impots.gouv.fr", "finances.gouv.fr", "service-public.fr", "franceconnect.gouv.fr", "interieur.gouv.fr", "ants.gouv.fr", "antai.gouv.fr", "amendes.gouv.fr"]
+
+[[brands]]
+name = "CAF"
+names = ["allocations familiales"]
+label = "allocationsfamiliales"
+domains = ["caf.fr", "cnaf.fr"]
+
+[[brands]]
+name = "EDF"
+names = ["edf"]
+label = "edf"
+domains = ["edf.fr", "edf.com"]
+
+[[brands]]
+name = "Orange"
+names = ["orange bank", "orange france", "espace client orange"]
+label = "orangefrance"
+domains = ["orange.fr", "orange.com", "orangebank.fr", "wanadoo.fr"]
+
+[[brands]]
+name = "SFR"
+names = ["sfr"]
+label = "sfr"
+domains = ["sfr.fr", "sfr.com", "sfr.net"]
+
+[[brands]]
+name = "Free"
+names = ["free mobile"]
+label = "freemobile"
+domains = ["free.fr", "free-mobile.fr"]
+
+[[brands]]
+name = "Disney+"
+names = ["disney plus", "disneyplus"]
+label = "disneyplus"
+domains = ["disneyplus.com", "disney.com"]
+
+[[brands]]
+name = "Leboncoin"
+names = ["leboncoin", "le bon coin"]
+label = "leboncoin"
+domains = ["leboncoin.fr"]
+
+[[brands]]
+name = "Vinted"
+names = ["vinted"]
+label = "vinted"
+domains = ["vinted.fr", "vinted.com"]
+
+[[brands]]
+name = "OVHcloud"
+names = ["ovh", "ovhcloud"]
+label = "ovhcloud"
+domains = ["ovh.com", "ovh.net", "ovhcloud.com"]
+
+[[brands]]
+name = "Booking.com"
+names = ["booking com"]
+label = "bookingcom"
+domains = ["booking.com"]
+
+[[brands]]
+name = "Ledger"
+names = ["ledger live", "ledger wallet", "ledger nano"]
+label = "ledgerlive"
+domains = ["ledger.com"]
+
+[[brands]]
+name = "OpenAI"
+names = ["chatgpt", "openai"]
+label = "openai"
+domains = ["openai.com", "chatgpt.com"]
+
+[[brands]]
+name = "McAfee"
+names = ["mcafee"]
+label = "mcafee"
+domains = ["mcafee.com"]
+
+[[brands]]
+name = "Norton"
+names = ["norton", "nortonlifelock"]
+label = "nortonlifelock"
+domains = ["norton.com", "nortonlifelock.com", "gendigital.com"]

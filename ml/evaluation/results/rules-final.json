@@ -1,0 +1,141 @@
+{
+  "rules_config": "2026.12.23-1",
+  "split": "final",
+  "flagged_means": [
+    "CRITICAL",
+    "HIGH"
+  ],
+  "datasets": {
+    "phishing-pot-2": {
+      "label": "phishing",
+      "sha256": "580e6ff465235cd2a4e6a8b9e7ebb0a8a095b31f17fef19032b2348e07c422c8",
+      "emails": 1488,
+      "exact_duplicates_removed": 12,
+      "flagged": 152,
+      "flagged_rate": 0.1022,
+      "classes": {
+        "CRITICAL": 14,
+        "HIGH": 138,
+        "INSUFFICIENT_EVIDENCE": 26,
+        "LOW": 1045,
+        "MEDIUM": 265
+      },
+      "rule_rates": {
+        "sender_return_path_mismatch": 0.2802,
+        "content_hidden_text": 0.2513,
+        "sender_reply_to_mismatch": 0.1862,
+        "url_shortener": 0.0901,
+        "sender_from_invalid": 0.0746,
+        "content_image_only": 0.0659,
+        "sender_brand_display_name": 0.0571,
+        "url_free_hosting": 0.0511,
+        "url_brand_in_host": 0.0484,
+        "content_generic_greeting": 0.0437,
+        "sender_message_id_anomaly": 0.043,
+        "url_recipient_in_link": 0.0397,
+        "sender_reply_to_freemail": 0.0376,
+        "content_brand_claim": 0.0363,
+        "content_credential_link": 0.0356,
+        "url_text_mismatch": 0.0296,
+        "url_userinfo": 0.0282,
+        "content_urgent_credentials": 0.0276,
+        "content_prize": 0.0269,
+        "content_wallet": 0.0255,
+        "url_open_redirect": 0.0222,
+        "sender_date_anomaly": 0.0188,
+        "content_payment_problem": 0.0175,
+        "url_punycode": 0.0128,
+        "url_ip_host": 0.0121,
+        "content_mixed_script": 0.0101,
+        "content_mailbox_problem": 0.0081,
+        "content_form": 0.0054,
+        "content_advance_fee": 0.0047,
+        "sender_address_in_display_name": 0.004,
+        "content_document_lure": 0.004,
+        "sender_lookalike_domain": 0.0034,
+        "content_parcel": 0.0027,
+        "url_recipient_fragment": 0.0013,
+        "sender_received_anomaly": 0.0013,
+        "content_callback": 0.0013,
+        "url_site_internals": 0.0007,
+        "content_extortion": 0.0007
+      }
+    },
+    "sicurre-phishing": {
+      "label": "phishing",
+      "sha256": "137b51e4ab55cd878090ade62ec44ba7aff9a6afccc095563029fcfa07cd7876",
+      "emails": 90,
+      "exact_duplicates_removed": 0,
+      "flagged": 5,
+      "flagged_rate": 0.0556,
+      "classes": {
+        "HIGH": 5,
+        "INSUFFICIENT_EVIDENCE": 36,
+        "MEDIUM": 49
+      },
+      "rule_rates": {
+        "sender_from_invalid": 1.0,
+        "sender_date_anomaly": 1.0,
+        "sender_message_id_anomaly": 1.0,
+        "content_urgent_credentials": 0.2222,
+        "content_parcel": 0.1556,
+        "content_credential_link": 0.1333,
+        "content_payment_problem": 0.0889,
+        "content_prize": 0.0556,
+        "content_document_lure": 0.0444,
+        "content_advance_fee": 0.0111
+      }
+    },
+    "sicurre-legitimate": {
+      "label": "legitimate",
+      "sha256": "137b51e4ab55cd878090ade62ec44ba7aff9a6afccc095563029fcfa07cd7876",
+      "emails": 30,
+      "exact_duplicates_removed": 0,
+      "flagged": 0,
+      "flagged_rate": 0.0,
+      "classes": {
+        "INSUFFICIENT_EVIDENCE": 28,
+        "MEDIUM": 2
+      },
+      "rule_rates": {
+        "sender_from_invalid": 1.0,
+        "sender_date_anomaly": 1.0,
+        "sender_message_id_anomaly": 1.0,
+        "content_urgent_credentials": 0.0333,
+        "content_credential_link": 0.0333
+      }
+    },
+    "python-lists": {
+      "label": "legitimate",
+      "sha256": "03a94fef1f30f8107fce1f8692ff4212154c37025b21f4989e8053e20ab68772",
+      "emails": 305,
+      "exact_duplicates_removed": 0,
+      "flagged": 0,
+      "flagged_rate": 0.0,
+      "classes": {
+        "INSUFFICIENT_EVIDENCE": 6,
+        "LOW": 298,
+        "MEDIUM": 1
+      },
+      "rule_rates": {
+        "url_ip_host": 0.0033,
+        "url_free_hosting": 0.0033,
+        "content_payment_problem": 0.0033,
+        "content_generic_greeting": 0.0033
+      }
+    }
+  },
+  "summary": {
+    "recall": 0.0995,
+    "false_positive_rate": 0.0,
+    "precision_on_this_mix": 1.0,
+    "confusion": {
+      "tp": 157,
+      "fn": 1421,
+      "fp": 0,
+      "tn": 335
+    },
+    "seconds_median": 0.0115,
+    "seconds_max": 0.479
+  }
+}

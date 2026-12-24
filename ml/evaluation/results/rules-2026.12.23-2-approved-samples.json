@@ -1,0 +1,71 @@
+{
+  "note": "One comparison of two rules versions on the same emails, held in memory. No independent test: some of these emails were used for tuning before.",
+  "missed_emails_read": {
+    "emails": 19,
+    "2026.12.23-1": {
+      "flagged": 0,
+      "medium_or_higher": 6
+    },
+    "2026.12.23-2": {
+      "flagged": 6,
+      "medium_or_higher": 11
+    }
+  },
+  "not_read": {
+    "phishing-pot": {
+      "emails": 107,
+      "2026.12.23-1": {
+        "flagged": 12,
+        "medium_or_higher": 38
+      },
+      "2026.12.23-2": {
+        "flagged": 13,
+        "medium_or_higher": 40
+      }
+    },
+    "nazario-2025": {
+      "emails": 479,
+      "2026.12.23-1": {
+        "flagged": 237,
+        "medium_or_higher": 324
+      },
+      "2026.12.23-2": {
+        "flagged": 240,
+        "medium_or_higher": 328
+      }
+    },
+    "phishplens-phishing": {
+      "emails": 373,
+      "2026.12.23-1": {
+        "flagged": 62,
+        "medium_or_higher": 132
+      },
+      "2026.12.23-2": {
+        "flagged": 65,
+        "medium_or_higher": 134
+      }
+    },
+    "phishplens-legitimate": {
+      "emails": 135,
+      "2026.12.23-1": {
+        "flagged": 2,
+        "medium_or_higher": 20
+      },
+      "2026.12.23-2": {
+        "flagged": 1,
+        "medium_or_higher": 19
+      }
+    }
+  },
+  "phishplens_legitimate_english": {
+    "emails": 69,
+    "2026.12.23-1": {
+      "flagged": 2,
+      "medium_or_higher": 13
+    },
+    "2026.12.23-2": {
+      "flagged": 1,
+      "medium_or_higher": 12
+    }
+  }
+}

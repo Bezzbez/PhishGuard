@@ -1,0 +1,15 @@
+From: Sender <a@example.org>
+To: sam@example.com
+Subject: =?utf-8?B?broken
+Date: not a date
+Content-Type: multipart/mixed; boundary="never"
+
+--never
+Content-Type: text/plain; charset=no-such-charset
+
+Café menu for the office lunch on Friday. Tell me what you would like to eat.
+--never
+Content-Type: image/png
+Content-Transfer-Encoding: base64
+
+!!!not base64

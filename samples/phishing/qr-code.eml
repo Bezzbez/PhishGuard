@@ -1,0 +1,35 @@
+Received: from mail.account-alerts.test (mail.account-alerts.test [192.0.2.10]) by mx.example.com; Tue, 08 Dec 2026 09:15:04 +0000
+Date: Tue, 08 Dec 2026 09:15:00 +0000
+Message-ID: <p6@account-alerts.test>
+MIME-Version: 1.0
+From: Mailbox Team <service@account-alerts.test>
+To: Sam Lee <sam@example.com>
+Subject: Action required on your mailbox
+Content-Type: multipart/related; boundary="b1"
+
+--b1
+Content-Type: text/html; charset=utf-8
+
+<html><body><p>Dear customer,</p>
+<p>Please verify your account within 24 hours to avoid suspension.
+Scan the code below with your phone to continue.</p>
+<p><img src="cid:code" alt="code"></p></body></html>
+--b1
+Content-Type: image/png; name="code.png"
+Content-ID: <code>
+Content-Disposition: inline; filename="code.png"
+Content-Transfer-Encoding: base64
+
+iVBORw0KGgoAAAANSUhEUgAAAKUAAAClCAAAAAAYQGIGAAACR0lEQVR4nO3c3W6jMBQA4fFo3/+V
+vVIvukoEiWm1qcbNdwXYkOiII/9gGJMAKZACKZACKZACKZACKZACKZACKZACKZACKZACKfhzdHA8
+P2/e1psHp81vXDkZSymQAslmz4fT6YS7nHl8bN5urV45GUspkAJpZw/Pm5O7rFhtXY7qzQ1iKQVS
+IBtkz2NHt/w8S6v9YykFUiDbZw9ng595uzV/RyylQApkg+yZD0uPmpj5WbBQb69YSoEUSDt7xpXL
+jLO259tXDsVSCqRAstkzF0+el0c7k41jKQVSIO3nPfN266708UOfeVB6dPmFXwvFUgqkQLZqe8bD
+0nkl6e6OPe7mhWIpBVIgG7Q9d1ZHNqeOnq8uXK8RSymQAikYqyOR0+7WaZWFdmv1uVAjllIgBZLN
+nnE2qFkoXUi6D49/NxlLKZACaY97xvPd6zlz6j3ueRUpkA3WWM/nnbYvLi4Yt7vvcc+rSIFsMO4Z
+i52scVDv0jrQHWIpBVIg7XHPP6fDltPu1rzdXaj3uCfYiKUUSIHst9ZgPj82Fs89nbF+zxr8X437
+UrZ/t5TFibdLHb5uLKVACuQXvVvK11ZWr667bsRSCqRAtn+39NJE97ivvtZpC8VSCqRAftHbcfNz
+9/RDBqcLcsYusZQCKZDts2cs7o7bgtOHSO9ZgxeQAtn+3dJ5e9+z+IGqo8bm/VWQV5EC2f7d0nH5
+G2/js2BhtxZLKZAC2WqN9Y+SAimQAimQAimQAimQAimQAimQAimQAimQAinwp//Akr8584Nmqtx/
+pwAAAABJRU5ErkJggg==
+--b1--

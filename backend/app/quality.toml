@@ -1,0 +1,183 @@
+# What the "Detection quality" page says. Never edit a number by hand: every count comes from
+# ml/evaluation/results, and tests/test_quality.py compares them.
+
+[targets]
+recall = 0.85
+false_alarms = 0.02
+
+# The newest test of each kind on emails that nobody used to write or tune the rules comes first.
+
+[[tests]]
+id = "sealed"
+kind = "phishing"
+independent = true
+rules_version = "2026.12.23-2"
+name = "New phishing emails"
+flagged = 142
+emails = 1317
+interval = [0.092, 0.126]
+about = "Collected in 2026, kept unread and used once. Many are copies of the same template: with one email per template, 16.9% were flagged."
+
+[[tests]]
+id = "final"
+kind = "phishing"
+independent = true
+rules_version = "2026.12.23-1"
+name = "Phishing from two other collections"
+flagged = 157
+emails = 1578
+interval = [0.085, 0.115]
+about = "Not used to write or tune the rules of that version."
+
+[[tests]]
+id = "holdout"
+kind = "phishing"
+independent = false
+rules_version = "2026.12.23-1"
+name = "Newer years of the development collection"
+flagged = 432
+emails = 846
+interval = [0.476, 0.545]
+about = "Same collector as the emails that were used to write the rules, so this is easier than new mail."
+
+[[tests]]
+id = "dev"
+kind = "phishing"
+independent = false
+rules_version = "2026.12.23-1"
+name = "The development collection"
+flagged = 432
+emails = 642
+interval = [0.635, 0.709]
+about = "The rules were written and tuned on these emails."
+
+[[tests]]
+id = "final"
+kind = "normal"
+independent = true
+rules_version = "2026.12.23-1"
+name = "Mailing lists and French messages"
+flagged = 0
+emails = 335
+interval = [0.0, 0.011]
+about = "Mostly technical mailing lists. Receipts, password resets and delivery notices are almost missing, so this says little about everyday mail. Of 69 modern everyday emails, 2 were flagged, and 69 are too few for an answer."
+
+[[tests]]
+id = "everyday"
+kind = "normal"
+independent = false
+rules_version = "2026.12.23-1"
+name = "Modern everyday mail in English"
+flagged = 2
+emails = 69
+interval = [0.004, 0.101]
+about = "The kind of mail that matters most, but there are too few emails for a clear answer, and many of their labels are in doubt."
+
+[[tests]]
+id = "holdout"
+kind = "normal"
+independent = false
+rules_version = "2026.12.23-1"
+name = "Old normal mail, second part"
+flagged = 1
+emails = 2472
+interval = [0.0, 0.002]
+about = "From around 2002. Mail looked different then."
+
+[[tests]]
+id = "dev"
+kind = "normal"
+independent = false
+rules_version = "2026.12.23-1"
+name = "Old normal mail, development part"
+flagged = 5
+emails = 1639
+interval = [0.001, 0.007]
+about = "The rules were written and tuned on these emails."
+
+# The first test above, split.
+
+[ratings]
+CRITICAL = 8
+HIGH = 134
+MEDIUM = 158
+LOW = 1009
+INSUFFICIENT_EVIDENCE = 8
+
+[[languages]]
+name = "English"
+flagged = 127
+emails = 854
+interval = [0.126, 0.174]
+
+[[languages]]
+name = "French"
+flagged = 5
+emails = 62
+interval = [0.027, 0.178]
+
+[[languages]]
+name = "Other languages"
+flagged = 10
+emails = 371
+interval = [0.013, 0.049]
+
+[[languages]]
+name = "Too short to tell"
+flagged = 0
+emails = 30
+interval = [0.0, 0.116]
+
+# From docs/evaluation/DATA_FEASIBILITY.md, sections 1 and 13.
+[decision]
+go = false
+decided_on = 2026-12-23
+subject = "Do not build another machine learning model now."
+meaning = "PhishGuard rates emails with written rules only. A model could learn from examples, but there are not enough trustworthy examples to build one, or to prove that it works. This is a decision about today's data, not about machine learning in general."
+
+[[decision.reasons]]
+title = "Too few modern normal emails"
+text = "The project has used 135 modern everyday emails, 69 of them in English. The test alone needs 1,000. No open collection of receipts, password resets, sign-in alerts and delivery notices was found."
+
+[[decision.reasons]]
+title = "The labels are not reliable enough"
+text = "Each example says whether it is phishing. A person checked the first 51 and confirmed 31 of them (61%). At least 95% is needed."
+
+[[decision.reasons]]
+title = "False alarms cannot be tested yet"
+text = "Without enough normal emails, nobody can say how often a model would warn about harmless mail."
+
+[[decision.requirements]]
+need = "1,000 varied modern normal emails for the test, with labels confirmed by a person"
+met = "no"
+today = "69 in English"
+
+[[decision.requirements]]
+need = "Other normal emails to learn from"
+met = "no"
+today = "None"
+
+[[decision.requirements]]
+need = "300 labels checked by a person, 95% confirmed"
+met = "no"
+today = "51 checked, 61% confirmed"
+
+[[decision.requirements]]
+need = "Two independent sources of new phishing emails"
+met = "no"
+today = "One"
+
+[[decision.requirements]]
+need = "A test on sources and dates never seen before"
+met = "partly"
+today = "Possible for phishing, not for normal mail"
+
+[[decision.requirements]]
+need = "Rules for the privacy of the examples"
+met = "partly"
+today = "Written, not all built"
+
+[[decision.requirements]]
+need = "Clear licenses, and a written test plan"
+met = "yes"
+today = "Done"

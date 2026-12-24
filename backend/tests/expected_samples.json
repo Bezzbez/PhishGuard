@@ -1,0 +1,151 @@
+{
+  "legitimate/french-invoice.eml": {
+    "risk_class": "LOW",
+    "score": 0,
+    "findings": {},
+    "warnings": []
+  },
+  "legitimate/guest-complaint.eml": {
+    "risk_class": "LOW",
+    "score": 0,
+    "findings": {},
+    "warnings": []
+  },
+  "legitimate/invoice.eml": {
+    "risk_class": "LOW",
+    "score": 0,
+    "findings": {},
+    "warnings": []
+  },
+  "legitimate/newsletter.eml": {
+    "risk_class": "LOW",
+    "score": 7,
+    "findings": {
+      "sender_reply_to_mismatch": 5.0,
+      "sender_return_path_mismatch": 2.0
+    },
+    "warnings": []
+  },
+  "legitimate/password-reset.eml": {
+    "risk_class": "LOW",
+    "score": 0,
+    "findings": {},
+    "warnings": []
+  },
+  "legitimate/urgent-colleague.eml": {
+    "risk_class": "LOW",
+    "score": 0,
+    "findings": {},
+    "warnings": []
+  },
+  "malformed/damaged-mime.eml": {
+    "risk_class": "LOW",
+    "score": 4,
+    "findings": {
+      "sender_date_anomaly": 3.0,
+      "sender_message_id_anomaly": 0.6
+    },
+    "warnings": [
+      "malformed_mime",
+      "charset_guessed"
+    ]
+  },
+  "malformed/not-an-email.eml": {
+    "refused": "No email headers were found. Upload the original .eml file, or choose plain text to check only the wording and links."
+  },
+  "phishing/bec-gift-cards.eml": {
+    "risk_class": "HIGH",
+    "score": 48,
+    "findings": {
+      "content_bec": 48.0
+    },
+    "warnings": []
+  },
+  "phishing/callback-invoice.eml": {
+    "risk_class": "HIGH",
+    "score": 50,
+    "findings": {
+      "content_callback": 46.0,
+      "content_generic_greeting": 4.0
+    },
+    "warnings": []
+  },
+  "phishing/complaint-listing.eml": {
+    "risk_class": "CRITICAL",
+    "score": 90,
+    "findings": {
+      "sender_brand_display_name": 30.0,
+      "url_ip_host": 25.0,
+      "content_complaint": 16.0,
+      "content_urgent_lure": 14.0,
+      "content_brand_claim": 5.0
+    },
+    "warnings": []
+  },
+  "phishing/credential-paypal.eml": {
+    "risk_class": "CRITICAL",
+    "score": 100,
+    "findings": {
+      "content_urgent_credentials": 31.0,
+      "url_lookalike_domain": 30.7,
+      "sender_brand_display_name": 30.0,
+      "url_text_mismatch": 19.3,
+      "sender_reply_to_freemail": 14.0,
+      "content_brand_claim": 5.0,
+      "content_generic_greeting": 4.0
+    },
+    "warnings": []
+  },
+  "phishing/french-parcel.eml": {
+    "risk_class": "HIGH",
+    "score": 50,
+    "findings": {
+      "content_urgent_credentials": 25.8,
+      "content_brand_claim": 20.8,
+      "content_generic_greeting": 3.3
+    },
+    "warnings": []
+  },
+  "phishing/invoice-double-extension.eml": {
+    "risk_class": "CRITICAL",
+    "score": 88,
+    "findings": {
+      "attachment_executable": 45.0,
+      "content_payment_change": 35.0,
+      "attachment_double_extension": 8.0
+    },
+    "warnings": []
+  },
+  "phishing/outlook-invoice.msg": {
+    "risk_class": "HIGH",
+    "score": 53,
+    "findings": {
+      "attachment_executable": 45.0,
+      "attachment_double_extension": 8.0
+    },
+    "warnings": [
+      "msg_reconstructed"
+    ]
+  },
+  "phishing/password-form.eml": {
+    "risk_class": "CRITICAL",
+    "score": 93,
+    "findings": {
+      "content_password_form": 26.5,
+      "url_ip_host": 25.0,
+      "content_urgent_credentials": 23.5,
+      "sender_address_in_display_name": 18.0
+    },
+    "warnings": []
+  },
+  "phishing/qr-code.eml": {
+    "risk_class": "CRITICAL",
+    "score": 70,
+    "findings": {
+      "url_lookalike_domain": 35.0,
+      "content_urgent_credentials": 31.0,
+      "content_generic_greeting": 4.0
+    },
+    "warnings": []
+  }
+}

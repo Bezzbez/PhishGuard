@@ -1,0 +1,18 @@
+Received: from mail.example.org (mail.example.org [192.0.2.10]) by mx.example.com; Tue, 08 Dec 2026 09:15:04 +0000
+Date: Tue, 08 Dec 2026 09:15:00 +0000
+Message-ID: <l5@example.org>
+MIME-Version: 1.0
+From: Exemple Fournitures <factures@example.org>
+To: Sam Lee <sam@example.com>
+Subject: =?utf-8?Q?Votre_facture_de_d=C3=A9cembre?=
+Content-Type: text/plain; charset=utf-8
+
+Bonjour Sam,
+
+Vous trouverez la facture de décembre dans votre espace client :
+https://clients.example.org/factures/2026-12
+
+Le paiement sera prélevé le 20 décembre sur le même compte que d'habitude. Vous n'avez rien à faire.
+
+Bonne journée,
+Exemple Fournitures
